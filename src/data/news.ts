@@ -23,7 +23,7 @@ export const NEWS: NewsItem[] = [
     title: '官宣！志芯科技T153工控板入选“全志在线”生态伙伴',
     category: 'gongsi',
     date: '2026-05-22',
-    image: '/images/news/n_t153_partner.jpg',
+    image: '/images/news/n_company_partner.jpg',
     excerpt:
       '近日，志芯科技（Zhixin）凭借深厚的硬件研发实力与出色的产品表现，其核心力作——T153 工控板成功入选“全志在线”生态伙伴。',
     content: [
@@ -80,7 +80,7 @@ export const NEWS: NewsItem[] = [
     title: '2025开工大吉',
     category: 'gongsi',
     date: '2025-02-05',
-    image: '/images/news/n_2025_start.jpg',
+    image: '/images/news/n_company_newyear.jpg',
     excerpt: '蛇年开启新程，我们满怀热忱再次出发。感谢您过往的支持，愿您在这一年里，生活和顺、事业兴旺。',
     content: [
       '蛇年开启新程，我们满怀热忱再次出发。',
@@ -93,7 +93,7 @@ export const NEWS: NewsItem[] = [
     title: '志芯科技2025春节放假通知',
     category: 'gongsi',
     date: '2025-01-18',
-    image: '/images/news/n_2025_cny.jpg',
+    image: '/images/news/n_company_holiday.jpg',
     excerpt: '蛇舞东风开盛世，人欢马笑庆丰年。春节将至，志芯科技全体员工祝您新春快乐、阖家幸福！',
     content: [
       '蛇舞东风开盛世，人欢马笑庆丰年。春节将至，志芯科技全体员工祝您新春快乐、阖家幸福！',
