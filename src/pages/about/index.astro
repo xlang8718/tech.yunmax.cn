@@ -1,206 +1,78 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import { STRENGTHS } from '../../data/site';
+import Icon from '../../components/Icon.astro';
+import { site, STATS } from '../../data/site';
 
-const STATS = [
-  { value: '10+', label: '年行业经验' },
-  { value: '500+', label: '合作客户' },
-  { value: '50+', label: '行业方案' },
-];
-
-const CULTURE = [
-  {
-    no: '01',
-    title: '企业愿景',
-    quote: '让显示更智慧，让终端更智能，让未来更美好',
-    desc: '专注智能设备核心平台，赋能智慧显示与工业物联网，共创美好未来。',
-  },
-  {
-    no: '02',
-    title: '企业使命',
-    quote: '以研发为根本，以客户为中心，助力AIOT未来',
-    desc: '以强大的软硬件研发实力，赋能行业客户，加速 AIOT 智能化升级。',
-  },
-  {
-    no: '03',
-    title: '价值观',
-    quote: '诚信 · 创新 · 专业 · 服务',
-    desc: '坚持诚信为本、创新进取、专业深耕、全心全意服务每一位客户。',
-  },
-];
-
-const INDUSTRIES = ['工业控制', '新能源', '新零售', '智慧医疗', '环境监测', '工业仪表'];
-
-const SERVICES = [
-  {
-    title: '核心板',
-    desc: '高性能 ARM 核心板模组，稳定可靠',
-    icon: 'chip',
-  },
-  {
-    title: '工控板',
-    desc: '丰富接口，工业级设计，单板与开发板',
-    icon: 'board',
-  },
-  {
-    title: '工控机',
-    desc: '工业级加固设计，7×24 小时稳定运行',
-    icon: 'box',
-  },
-  {
-    title: '一体机',
-    desc: '触控显示一体化，智能终端解决方案',
-    icon: 'display',
-  },
-  {
-    title: '项目定制',
-    desc: '从需求到量产，一站式 ODM / OEM 定制服务',
-    icon: 'custom',
-  },
+const values = [
+  { title: '务实', desc: '以解决问题为出发点，不做华而不实的技术堆砌。', icon: 'code' },
+  { title: '诚信', desc: '透明沟通，如实交付，与客户建立长期信任。', icon: 'consult' },
+  { title: '进取', desc: '持续学习与实践，用更优的方案应对变化。', icon: 'cloud' },
 ];
 ---
 
-<BaseLayout
-  title="关于我们 - 专注智能设备核心平台研发与制造"
-  description="杭州维芯科电子有限公司（Weathink）是一家专注为工业及行业用户提供智慧显示和工业物联解决方案的科技型企业，集研发、设计、定制、生产、销售为一体。"
->
+<BaseLayout title="关于我们" description="云极致（杭州）科技有限公司专注企业数字化技术服务，以务实、诚信、进取为核心价值观，做值得信赖的技术伙伴。">
   <section class="page-hero">
-    <div class="container page-hero__inner">
-      <nav class="breadcrumb" aria-label="面包屑">
-        <a href="/">首页</a>
-        <span class="breadcrumb__sep">/</span>
-        <span class="breadcrumb__current">关于我们</span>
-      </nav>
-      <h1>专注智能设备核心平台研发与制造</h1>
-      <p>为工业及行业用户提供智慧显示和工业物联一站式解决方案</p>
+    <div class="container">
+      <p class="eyebrow eyebrow--light">ABOUT US · 关于我们</p>
+      <h1>值得信赖的技术伙伴</h1>
+      <p>专注企业数字化技术服务，用务实的技术助力企业成长。</p>
     </div>
   </section>
 
-  <!-- 公司简介 -->
-  <section class="section about-intro">
-    <div class="container">
-      <div class="about-intro__grid">
-        <div class="about-intro__text">
-          <p class="eyebrow">ABOUT WEATHINK · 公司简介</p>
-          <h2>科技赋能工业，<br />创新驱动未来</h2>
-          <p>
-            杭州维芯科电子有限公司，是一家专注于为工业及行业用户提供智慧显示和工业物联解决方案的科技型企业，集研发、设计、定制、生产、销售为一体。
-          </p>
-          <p>
-            公司拥有业内一流的软硬件开发团队，产品化量产经验丰富，为客户提供专业的 ARM 工控板、ARM 核心板、ARM 工业网关等产品和技术服务，广泛应用于工业控制、新能源、新零售、智慧医疗、环境监测、工业仪表等行业领域。
-          </p>
-          <p>
-            公司始终坚持诚信为主，以客户为中心，以研发为根本，以产品化为目标，用专业的能力为客户提供稳定、可靠、高品质的产品。
-          </p>
-          <div class="about-stats">
-            {STATS.map((s) => (
-              <div class="about-stat">
-                <strong>{s.value}</strong>
-                <span>{s.label}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <aside class="about-card">
-          <p class="about-card__eyebrow">WEATHINK · HANGZHOU</p>
-          <h3>杭州维芯科电子有限公司</h3>
-          <p class="about-card__sub">研发 · 设计 · 定制 · 生产 · 销售 一体化</p>
-          <ul class="about-card__list">
-            <li><span>核心平台</span><strong>全志 / 瑞芯微 / 瑞萨 / TI / NXP</strong></li>
-            <li><span>产品形态</span><strong>核心板 · 工控板 · 工业网关 · 配件</strong></li>
-            <li><span>服务体系</span><strong>选型支持 · 样品评估 · ODM / OEM</strong></li>
-            <li><span>供货承诺</span><strong>10~15 年长周期稳定供货</strong></li>
-          </ul>
-          <div class="about-card__tags">
-            {INDUSTRIES.map((t) => <span>{t}</span>)}
-          </div>
-          <a class="btn btn--light" href="/contact/">联系我们</a>
-        </aside>
+  <section class="section who">
+    <div class="container who__inner">
+      <div>
+        <p class="eyebrow">WHO WE ARE</p>
+        <h2>我们是谁</h2>
+        <p class="who__lead">
+          云极致（杭州）科技有限公司专注为企业提供软件与技术解决方案。多年行业深耕，我们服务过众多客户，积累了从需求到落地的完整经验。
+        </p>
+        <p class="who__desc">
+          我们倡导简单、可靠、可持续的技术，拒绝过度设计，让每一份投入都产生真实价值。
+        </p>
+      </div>
+      <div class="who__card">
+        <span class="who__badge">{site.nameEn}</span>
+        <strong>{site.fullName}</strong>
+        <p>{site.slogan}</p>
+        <ul>
+          <li>电话 <a href={`tel:${site.hotline}`}>{site.hotline}</a>（微信同号）</li>
+          <li>邮箱 <a href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li>地址 {site.address}</li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <!-- 企业文化 -->
-  <section class="section section--gray culture">
+  <section class="stats">
+    <div class="container stats__grid">
+      {STATS.map((s) => (
+        <div class="stat">
+          <strong>{s.value}</strong>
+          <span class="stat__label">{s.label}</span>
+          <span class="stat__desc">{s.desc}</span>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section values">
     <div class="container">
       <div class="section-head">
         <div class="section-head__main">
-          <p class="eyebrow">CORPORATE CULTURE</p>
-          <h2>企业文化</h2>
-          <p>用价值观凝聚力量，用使命感驱动前行</p>
+          <p class="eyebrow">OUR VALUES</p>
+          <h2>核心价值观</h2>
         </div>
       </div>
-      <div class="culture__grid">
-        {CULTURE.map((c) => (
-          <article class="culture-card">
-            <span class="culture-card__no">{c.no}</span>
-            <h3>{c.title}</h3>
-            <p class="culture-card__quote">「 {c.quote} 」</p>
-            <p class="culture-card__desc">{c.desc}</p>
+      <div class="values__grid">
+        {values.map((v, i) => (
+          <article class="value">
+            <span class="value__no">0{i + 1}</span>
+            <span class="value__icon"><Icon name={v.icon} size={30} /></span>
+            <h3>{v.title}</h3>
+            <p>{v.desc}</p>
           </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- 服务范围 -->
-  <section class="section services">
-    <div class="container">
-      <div class="section-head">
-        <div class="section-head__main">
-          <p class="eyebrow">SERVICE SCOPE</p>
-          <h2>服务范围</h2>
-          <p>全品类产品矩阵，满足多样化行业需求</p>
-        </div>
-        <a class="btn btn--outline" href="/products/">查看全部产品</a>
-      </div>
-      <div class="services__grid">
-        {SERVICES.map((s) => (
-          <div class="service-item">
-            <span class="service-item__icon" aria-hidden="true">
-              {s.icon === 'chip' && (
-                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"></rect><rect x="9.5" y="9.5" width="5" height="5" rx="1"></rect><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"></path></svg>
-              )}
-              {s.icon === 'board' && (
-                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><rect x="7" y="8" width="5" height="5" rx="1"></rect><path d="M15 8h2M15 12h2M7 16h10"></path></svg>
-              )}
-              {s.icon === 'box' && (
-                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"></rect><path d="M7 10h2M7 14h2M12 10h2M12 14h2M17 10v4"></path><path d="M7 18v2M17 18v2"></path></svg>
-              )}
-              {s.icon === 'display' && (
-                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path><path d="M7 9h4M7 12h7"></path></svg>
-              )}
-              {s.icon === 'custom' && (
-                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-2.5 2.5-2.5z"></path></svg>
-              )}
-            </span>
-            <h3>{s.title}</h3>
-            <p>{s.desc}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- 为什么选择我们 -->
-  <section class="section section--gray why">
-    <div class="container">
-      <div class="section-head">
-        <div class="section-head__main">
-          <p class="eyebrow">WHY WEATHINK</p>
-          <h2>为什么选择维芯科</h2>
-          <p>从芯片生态、工业验证、深度定制到长周期供货的全链路能力</p>
-        </div>
-      </div>
-      <div class="why__grid">
-        {STRENGTHS.map((s) => (
-          <div class="why-item">
-            <span>{s.no}</span>
-            <h3>{s.title}</h3>
-            <p>{s.desc}</p>
-          </div>
         ))}
       </div>
     </div>
@@ -210,277 +82,72 @@ const SERVICES = [
 </BaseLayout>
 
 <style>
-  .about-intro__grid {
-    display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
-    gap: 52px;
-    align-items: center;
+  .page-hero {
+    position: relative; overflow: hidden; color: #fff;
+    background: linear-gradient(120deg, #0b1b33 0%, #0c3a63 100%);
+    padding: 66px 0 68px;
   }
-  .about-intro__text h2 {
-    font-size: clamp(26px, 3vw, 36px);
-    line-height: 1.3;
-    margin-bottom: 20px;
+  .page-hero::after {
+    content: ''; position: absolute; right: -120px; top: -180px;
+    width: 520px; height: 520px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(92, 224, 176, 0.18), transparent 68%);
   }
-  .about-intro__text > p {
-    color: var(--text);
-    line-height: 1.9;
-    margin-bottom: 14px;
-    font-size: 15px;
+  .page-hero .container { position: relative; z-index: 1; }
+  .page-hero h1 { color: #fff; font-size: clamp(30px, 3.4vw, 42px); margin-bottom: 12px; }
+  .page-hero p { color: #bcd4ea; font-size: 15.5px; }
+  .eyebrow--light { color: #5ce0b0; }
+  .eyebrow--light::before { background: #5ce0b0; }
+  .who__inner {
+    display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 64px; align-items: center;
   }
-  .about-stats {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 18px 46px;
-    margin-top: 28px;
-    padding-top: 26px;
-    border-top: 1px solid var(--border);
-  }
-  .about-stat {
-    display: flex;
-    flex-direction: column;
-  }
-  .about-stat strong {
-    font-size: 36px;
-    font-weight: 800;
-    line-height: 1.1;
-    background: linear-gradient(135deg, var(--blue-primary), var(--blue-accent));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    letter-spacing: -0.02em;
-  }
-  .about-stat span {
-    font-size: 13px;
-    color: var(--muted);
-    margin-top: 4px;
-  }
-
-  .about-card {
-    position: relative;
-    background: linear-gradient(155deg, #07152b 0%, #0b2a63 55%, #004098 100%);
-    color: #cbd5e1;
-    border-radius: 18px;
-    padding: 34px 30px 30px;
-    overflow: hidden;
-    box-shadow: 0 24px 48px rgba(7, 21, 43, 0.28);
-  }
-  .about-card::before {
-    content: '';
-    position: absolute;
-    right: -80px;
-    top: -80px;
-    width: 240px;
-    height: 240px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(56, 189, 248, 0.3), transparent 68%);
-  }
-  .about-card > * {
-    position: relative;
-    z-index: 1;
-  }
-  .about-card__eyebrow {
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.16em;
-    color: #7dd3fc;
-    margin-bottom: 10px;
-  }
-  .about-card h3 {
-    color: #fff;
-    font-size: 22px;
-    margin-bottom: 6px;
-  }
-  .about-card__sub {
-    font-size: 13.5px;
-    color: #94a3b8;
-    margin-bottom: 22px;
-  }
-  .about-card__list {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    margin-bottom: 22px;
-  }
-  .about-card__list li {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid rgba(148, 163, 184, 0.16);
-  }
-  .about-card__list span {
-    font-size: 12px;
-    color: #94a3b8;
-  }
-  .about-card__list strong {
-    font-size: 13.5px;
-    color: #e2e8f0;
-    font-weight: 600;
-    line-height: 1.55;
-  }
-  .about-card__tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 24px;
-  }
-  .about-card__tags span {
-    font-size: 12px;
-    padding: 4px 11px;
-    border-radius: 999px;
-    background: rgba(56, 189, 248, 0.12);
-    border: 1px solid rgba(56, 189, 248, 0.3);
-    color: #bae6fd;
-  }
-
-  /* 企业文化 */
-  .culture__grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
-  }
-  .culture-card {
-    position: relative;
-    background: #fff;
+  .who h2 { font-size: clamp(24px, 2.6vw, 32px); margin-bottom: 16px; }
+  .who__lead { font-size: 17px; line-height: 1.95; color: var(--ink); font-weight: 500; margin-bottom: 16px; }
+  .who__desc { font-size: 15px; line-height: 1.95; color: var(--muted); }
+  .who__card {
+    padding: 32px; border-radius: var(--radius-lg);
+    background: linear-gradient(135deg, var(--bg-gray), #e5f4ff);
     border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    padding: 30px 26px 28px;
-    box-shadow: var(--shadow);
-    overflow: hidden;
-    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
   }
-  .culture-card:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-hover);
-    border-color: rgba(0, 64, 152, 0.25);
+  .who__badge {
+    display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 0.16em;
+    color: var(--blue-primary); margin-bottom: 10px;
   }
-  .culture-card__no {
-    font-size: 44px;
-    font-weight: 800;
-    line-height: 1;
-    color: #e3edfb;
-    letter-spacing: -0.02em;
-    font-variant-numeric: tabular-nums;
+  .who__card strong { display: block; font-size: 20px; color: var(--ink); margin-bottom: 6px; }
+  .who__card > p { font-size: 13.5px; color: var(--muted); margin-bottom: 18px; }
+  .who__card ul { border-top: 1px solid var(--border); padding-top: 16px; display: flex; flex-direction: column; gap: 9px; }
+  .who__card li { font-size: 13px; color: var(--text); }
+  .who__card a { color: var(--blue-primary); font-weight: 600; }
+  .stats { background: var(--blue-dark); color: #fff; padding: 44px 0; }
+  .stats__grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .stat {
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    padding: 0 16px; border-right: 1px solid rgba(255, 255, 255, 0.1);
   }
-  .culture-card h3 {
-    font-size: 18px;
-    margin: 14px 0 12px;
+  .stat:last-child { border-right: 0; }
+  .stat strong { font-size: clamp(26px, 2.8vw, 34px); font-weight: 800; color: #5ce0b0; line-height: 1.2; }
+  .stat__label { font-size: 14px; font-weight: 600; color: #fff; margin-top: 4px; }
+  .stat__desc { font-size: 12px; color: #8fa8c4; margin-top: 4px; }
+  .values__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .value {
+    padding: 30px 26px; border: 1px solid var(--border); border-radius: var(--radius-lg);
+    background: #fff; transition: transform 0.25s ease, box-shadow 0.25s ease;
   }
-  .culture-card__quote {
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--blue-primary);
-    line-height: 1.7;
-    margin-bottom: 12px;
+  .value:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+  .value__no { font-family: var(--font-mono); font-size: 12px; font-weight: 800; color: var(--blue-accent); }
+  .value__icon {
+    display: flex; align-items: center; justify-content: center;
+    width: 58px; height: 58px; border-radius: 14px; margin: 12px 0 16px;
+    background: var(--bg-gray); color: var(--blue-primary);
   }
-  .culture-card__desc {
-    font-size: 13.5px;
-    color: var(--muted);
-    line-height: 1.8;
+  .value h3 { font-size: 20px; margin-bottom: 8px; }
+  .value p { font-size: 13.5px; color: var(--muted); line-height: 1.8; }
+  @media (max-width: 960px) {
+    .who__inner { grid-template-columns: 1fr; }
+    .stats__grid, .values__grid { grid-template-columns: repeat(2, 1fr); row-gap: 28px; }
+    .stat:nth-child(2) { border-right: 0; }
   }
-  .culture-card::after {
-    content: '';
-    position: absolute;
-    right: -30px;
-    bottom: -30px;
-    width: 110px;
-    height: 110px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(2, 132, 199, 0.08), transparent 70%);
-  }
-
-  /* 服务范围 */
-  .services__grid {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 18px;
-  }
-  .service-item {
-    padding: 26px 20px 24px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    background: #fff;
-    transition: all 0.25s ease;
-  }
-  .service-item:hover {
-    border-color: var(--blue-primary);
-    box-shadow: var(--shadow-hover);
-    transform: translateY(-4px);
-  }
-  .service-item__icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 48px;
-    height: 48px;
-    border-radius: 12px;
-    background: #e8f1ff;
-    color: var(--blue-primary);
-    margin-bottom: 16px;
-  }
-  .service-item h3 {
-    font-size: 16.5px;
-    margin-bottom: 8px;
-  }
-  .service-item p {
-    font-size: 13px;
-    color: var(--muted);
-    line-height: 1.7;
-  }
-
-  /* 为什么选择 */
-  .why__grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
-  }
-  .why-item {
-    background: #fff;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    padding: 26px 22px;
-    border-top: 3px solid var(--blue-primary);
-  }
-  .why-item > span {
-    font-size: 14px;
-    font-weight: 800;
-    color: var(--blue-accent);
-    letter-spacing: 0.06em;
-  }
-  .why-item h3 {
-    font-size: 16.5px;
-    margin: 10px 0 8px;
-  }
-  .why-item p {
-    font-size: 13.5px;
-    color: var(--muted);
-    line-height: 1.75;
-  }
-
-  @media (max-width: 1080px) {
-    .about-intro__grid {
-      grid-template-columns: 1fr;
-      gap: 36px;
-    }
-    .services__grid {
-      grid-template-columns: repeat(3, 1fr);
-    }
-    .why__grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-  @media (max-width: 760px) {
-    .culture__grid {
-      grid-template-columns: 1fr;
-    }
-    .services__grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-  @media (max-width: 560px) {
-    .why__grid,
-    .services__grid {
-      grid-template-columns: 1fr;
-    }
+  @media (max-width: 640px) {
+    .values__grid { grid-template-columns: 1fr; }
   }
 </style>

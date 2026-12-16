@@ -1,0 +1,189 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { CASES, getCase, CASE_CATEGORIES } from '../../data/cases';
+
+export function getStaticPaths() {
+  return CASES.map((item) => ({ params: { slug: item.slug }, props: { item } }));
+}
+
+const { item } = Astro.props;
+const cat = CASE_CATEGORIES[item.category];
+const related = CASES.filter((c) => c.slug !== item.slug).slice(0, 3);
+---
+
+<BaseLayout title={`${item.title} - 案例中心`} description={item.desc}>
+  <article>
+    <!-- 页头 -->
+    <header class="case-hero">
+      <div class="case-hero__grid" aria-hidden="true"></div>
+      <div class="container case-hero__inner">
+        <div>
+          <a class="crumb" href="/cases/">案例中心 <span>/</span> {cat.label}</a>
+          <p class="eyebrow eyebrow--light">CASE STUDY · {item.label}</p>
+          <h1>案例研究｜{item.title}</h1>
+          <p class="case-hero__desc">{item.desc}</p>
+          <p class="case-hero__meta">整理时间：{item.date} · 所属栏目：典型服务场景</p>
+        </div>
+        <div class="case-hero__icon" aria-hidden="true"><Icon name={item.icon} size={86} /></div>
+      </div>
+    </header>
+
+    <!-- 导语 -->
+    <section class="section intro">
+      <div class="container">
+        <p class="lead">{item.intro}</p>
+      </div>
+    </section>
+
+    <!-- 章节 -->
+    {item.sections.map((sec, idx) => (
+      <section class:list={['section', { 'section--gray': idx % 2 === 1 }]}>
+        <div class="container">
+          <div class="section-head">
+            <div class="section-head__main">
+              <p class="eyebrow">{String(idx + 1).padStart(2, '0')} · ANALYSIS</p>
+              <h2>{sec.title}</h2>
+              {sec.intro && <p>{sec.intro}</p>}
+            </div>
+          </div>
+          <div class="points">
+            {sec.items.map((p) => (
+              <article class="point">
+                <span class="point__mark" aria-hidden="true">■</span>
+                <h3>{p.title}</h3>
+                <p>{p.desc}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    ))}
+
+    <!-- 总结 -->
+    <section class="section summary-wrap">
+      <div class="container">
+        <div class="summary">
+          <p class="eyebrow">SUMMARY · 总结</p>
+          <h2>写在最后</h2>
+          <p>{item.summary}</p>
+        </div>
+      </div>
+    </section>
+  </article>
+
+  <!-- 相关案例 -->
+  <section class="section section--gray">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__main">
+          <p class="eyebrow">MORE CASES</p>
+          <h2>更多典型场景</h2>
+        </div>
+        <a class="btn btn--outline" href="/cases/">查看全部案例</a>
+      </div>
+      <ul class="related">
+        {related.map((c) => (
+          <li>
+            <a href={`/cases/${c.slug}/`}>
+              <span class="related__icon"><Icon name={c.icon} size={22} /></span>
+              <span class="related__text"><strong>{c.title}</strong><small>{c.desc}</small></span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .case-hero {
+    position: relative; overflow: hidden; color: #fff;
+    background: linear-gradient(120deg, #0b1b33 0%, #0c3a63 100%);
+    padding: 46px 0 52px;
+  }
+  .case-hero__grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(92, 224, 176, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(92, 224, 176, 0.06) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: linear-gradient(90deg, transparent, #000 60%);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 60%);
+  }
+  .case-hero__inner {
+    position: relative; z-index: 1;
+    display: grid; grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center; gap: 40px;
+  }
+  .crumb { display: inline-block; font-size: 12.5px; color: #8fb6d8; margin-bottom: 22px; }
+  .crumb:hover { color: #a8f0d6; }
+  .crumb span { margin: 0 8px; color: #4d7396; }
+  .eyebrow--light { color: #5ce0b0; }
+  .eyebrow--light::before { background: #5ce0b0; }
+  .case-hero h1 { color: #fff; font-size: clamp(28px, 3.3vw, 40px); margin-bottom: 12px; }
+  .case-hero__desc { color: #c4d8ec; font-size: 15.5px; line-height: 1.85; max-width: 760px; }
+  .case-hero__meta { color: #8fb6d8; font-size: 12.5px; margin-top: 16px; }
+  .case-hero__icon {
+    display: flex; align-items: center; justify-content: center;
+    width: 150px; height: 150px; border-radius: 26px;
+    border: 1px solid rgba(168, 240, 214, 0.3);
+    background: rgba(255, 255, 255, 0.05); color: #a8f0d6;
+  }
+  .intro { padding-top: 54px; padding-bottom: 20px; }
+  .lead {
+    font-size: 16px; line-height: 2; color: var(--text);
+    max-width: 900px; margin: 0 auto;
+    padding-left: 22px; border-left: 3px solid var(--blue-accent);
+  }
+  .section-head { margin-bottom: 30px; }
+  .points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .point {
+    padding: 26px 24px; background: #fff;
+    border: 1px solid var(--border); border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+  }
+  .point__mark { color: var(--blue-accent); font-size: 14px; }
+  .point h3 { font-size: 17px; margin: 8px 0 10px; }
+  .point p { font-size: 13.5px; color: var(--muted); line-height: 1.8; }
+  .summary-wrap { padding-top: 40px; padding-bottom: 56px; }
+  .summary {
+    position: relative;
+    padding: 36px 40px;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(135deg, var(--bg-gray), #e5f4ff);
+    border: 1px solid var(--border);
+  }
+  .summary h2 { font-size: 23px; margin-bottom: 12px; }
+  .summary > p:last-child { font-size: 15px; line-height: 1.95; color: var(--text); max-width: 900px; }
+  .related { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .related a {
+    display: flex; align-items: center; gap: 12px;
+    padding: 18px 20px; background: #fff;
+    border: 1px solid var(--border); border-radius: var(--radius-lg);
+  }
+  .related a:hover { border-color: var(--blue-accent); box-shadow: var(--shadow); }
+  .related__icon {
+    flex: none; display: flex; align-items: center; justify-content: center;
+    width: 42px; height: 42px; border-radius: 10px;
+    background: var(--bg-gray); color: var(--blue-primary);
+  }
+  .related__text { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+  .related__text strong { font-size: 14.5px; color: var(--ink); }
+  .related__text small {
+    font-size: 12px; color: var(--muted); margin-top: 3px;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  @media (max-width: 960px) {
+    .points, .related { grid-template-columns: repeat(2, 1fr); }
+    .case-hero__icon { display: none; }
+  }
+  @media (max-width: 640px) {
+    .points, .related { grid-template-columns: 1fr; }
+    .summary { padding: 26px 22px; }
+  }
+</style>

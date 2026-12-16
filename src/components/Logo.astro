@@ -6,30 +6,27 @@ interface Props {
 const { light = false, compact = false } = Astro.props;
 ---
 
-<a href="/" class:list={['logo', { 'logo--light': light, 'logo--compact': compact }]} aria-label="维芯科 Weathink 首页">
+<a href="/" class:list={['logo', { 'logo--light': light, 'logo--compact': compact }]} aria-label="云极致 YUNMAX 首页">
   <svg class="logo__mark" viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
     <defs>
-      <linearGradient id="wt-logo-grad" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#0b5cd6"></stop>
-        <stop offset="1" stop-color="#0284c7"></stop>
+      <linearGradient id="ym-logo-grad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#0c7be0"></stop>
+        <stop offset="1" stop-color="#12a877"></stop>
       </linearGradient>
     </defs>
-    <rect x="2" y="2" width="36" height="36" rx="9" fill="url(#wt-logo-grad)"></rect>
-    <g stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" opacity="0.85">
-      <path d="M13 4.5v4M20 4.5v4M27 4.5v4M13 31.5v4M20 31.5v4M27 31.5v4"></path>
-      <path d="M4.5 13h4M4.5 20h4M4.5 27h4M31.5 13h4M31.5 20h4M31.5 27h4"></path>
-    </g>
+    <rect x="2" y="2" width="36" height="36" rx="9" fill="url(#ym-logo-grad)"></rect>
     <path
-      d="M9.5 13.5 14 26.5l6-11.5 6 11.5 4.5-13"
+      d="M10 26.5 16 13l6 13.5M12.2 22h7.6"
       fill="none"
       stroke="#ffffff"
-      stroke-width="3"
+      stroke-width="2.6"
       stroke-linecap="round"
       stroke-linejoin="round"></path>
+    <path d="M25 14.5h5M27.5 12v5" fill="none" stroke="#a8f0d6" stroke-width="2" stroke-linecap="round"></path>
   </svg>
   <span class="logo__text">
-    <span class="logo__name">维芯科</span>
-    <span class="logo__en">WEATHINK</span>
+    <span class="logo__name">云极致</span>
+    <span class="logo__en">YUNMAX</span>
   </span>
 </a>
 
@@ -53,7 +50,7 @@ const { light = false, compact = false } = Astro.props;
   .logo__name {
     font-size: 20px;
     font-weight: 800;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.08em;
     color: var(--blue-primary);
   }
   .logo__en {

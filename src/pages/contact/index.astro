@@ -1,428 +1,193 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
 import { site } from '../../data/site';
-import { PRODUCTS } from '../../data/products';
-import { SOLUTIONS } from '../../data/solutions';
+import { SERVICES } from '../../data/services';
 
-const productMap = Object.fromEntries(PRODUCTS.map((p) => [p.slug, p.name]));
-const solutionMap = Object.fromEntries(SOLUTIONS.map((s) => [s.slug, s.title]));
+// 纯静态站点：咨询主题的默认文案（运行时用脚本根据 ?service= 预填）
+const defaultTopic = '项目咨询';
+const defaultMessage = '您好，我想咨询：\n';
 ---
 
-<BaseLayout
-  title="联系我们 - 申请样品、方案咨询与技术支持"
-  description="联系杭州维芯科电子：销售热线 15906719369 / 18357123328，销售邮箱 sales@weathink.com，技术支持 support@weathink.com。申请开发板样品、获取方案报价与 ODM/OEM 定制服务。"
->
+<BaseLayout title="联系我们" description="联系云极致科技：电话 18868150989（微信同号），邮箱 lhh@yunmax.cn，地址浙江省杭州市。项目咨询与合作洽谈欢迎随时联系。">
   <section class="page-hero">
-    <div class="container page-hero__inner">
-      <nav class="breadcrumb" aria-label="面包屑">
-        <a href="/">首页</a>
-        <span class="breadcrumb__sep">/</span>
-        <span class="breadcrumb__current">联系我们</span>
-      </nav>
-      <h1>联系我们</h1>
-      <p>杭州维芯科电子有限公司期待与您携手合作</p>
+    <div class="container">
+      <p class="eyebrow eyebrow--light">CONTACT US · 联系我们</p>
+      <h1>期待与您交流</h1>
+      <p>无论是项目咨询还是合作洽谈，都欢迎随时联系我们。</p>
     </div>
   </section>
 
-  <section class="section contact-section">
-    <div class="container">
-      <div class="contact-grid">
-        <!-- 联系方式 -->
-        <div class="contact-info">
-          <p class="eyebrow">CONTACT · 联系方式</p>
-          <h2>杭州维芯科电子有限公司</h2>
-          <p class="contact-info__lead">无论是样品申请、方案选型还是批量采购与定制需求，欢迎随时与我们联系。</p>
-
-          <ul class="contact-list">
-            <li>
-              <span class="contact-list__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-              </span>
-              <div>
-                <span class="contact-list__label">联系人</span>
-                <p>倪先生 <a href={`tel:${site.hotline}`}>{site.hotline}</a></p>
-                <p>张先生 <a href={`tel:${site.salesPhone}`}>{site.salesPhone}</a></p>
-              </div>
-            </li>
-            <li>
-              <span class="contact-list__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
-              </span>
-              <div>
-                <span class="contact-list__label">邮箱</span>
-                <p>销售邮箱：<a href={`mailto:${site.salesEmail}`}>{site.salesEmail}</a></p>
-                <p>技术支持：<a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a></p>
-              </div>
-            </li>
-            <li>
-              <span class="contact-list__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-              </span>
-              <div>
-                <span class="contact-list__label">地址</span>
-                <p>{site.fullName} · {site.address}</p>
-              </div>
-            </li>
-            <li>
-              <span class="contact-list__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
-              </span>
-              <div>
-                <span class="contact-list__label">响应时间</span>
-                <p>工作日 1 小时内响应 · 样品申请 48 小时内安排寄出</p>
-              </div>
-            </li>
-          </ul>
-
-          <div class="contact-process">
-            <h3>合作流程</h3>
-            <ol>
-              <li><b>01</b>提交需求</li>
-              <li><b>02</b>选型沟通</li>
-              <li><b>03</b>寄送样品</li>
-              <li><b>04</b>测试评估</li>
-              <li><b>05</b>批量交付</li>
-            </ol>
+  <section class="section contact">
+    <div class="container contact__grid">
+      <div class="contact__cards">
+        <article class="contact-card">
+          <span class="contact-card__icon"><Icon name="consult" size={26} /></span>
+          <div>
+            <h2>联系电话</h2>
+            <p>电话：<a href={`tel:${site.hotline}`}>{site.hotline}</a>（微信同号）</p>
+            <p>联系人：{site.contactName}</p>
           </div>
+        </article>
+        <article class="contact-card">
+          <span class="contact-card__icon"><Icon name="code" size={26} /></span>
+          <div>
+            <h2>电子邮箱</h2>
+            <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+          </div>
+        </article>
+        <article class="contact-card">
+          <span class="contact-card__icon"><Icon name="network" size={26} /></span>
+          <div>
+            <h2>公司地址</h2>
+            <p>{site.address}</p>
+          </div>
+        </article>
+        <div class="contact__note">
+          <strong>合作说明</strong>
+          <p>远程交付，按需报价；先沟通判断可行性，不浪费彼此时间；过程同步进度，交付后保留一段时间答疑。不承接违法违规、翻墙、破解、薅羊毛类需求。</p>
         </div>
+      </div>
 
-        <!-- 留言表单 -->
-        <div class="contact-form-wrap">
-          <form class="contact-form" id="contact-form" novalidate>
-            <h2>在线留言</h2>
-            <p class="contact-form__sub">填写以下信息，我们会尽快与您联系。带 <span>*</span> 为必填项。</p>
-
-            <div class="form-row">
-              <div class="form-field">
-                <label for="name">姓名 <span>*</span></label>
-                <input id="name" name="name" type="text" autocomplete="name" required placeholder="您的姓名" />
-              </div>
-              <div class="form-field">
-                <label for="company">公司名称</label>
-                <input id="company" name="company" type="text" autocomplete="organization" placeholder="公司 / 单位名称" />
-              </div>
-            </div>
-
-            <div class="form-row">
-              <div class="form-field">
-                <label for="phone">联系电话 <span>*</span></label>
-                <input id="phone" name="phone" type="tel" autocomplete="tel" required pattern="[0-9+\-\s]{7,20}" placeholder="手机或座机号码" />
-              </div>
-              <div class="form-field">
-                <label for="email">电子邮箱</label>
-                <input id="email" name="email" type="email" autocomplete="email" placeholder="name@company.com" />
-              </div>
-            </div>
-
-            <div class="form-row">
-              <div class="form-field">
-                <label for="topic">需求类型 <span>*</span></label>
-                <select id="topic" name="topic" required>
-                  <option value="申请样品">申请样品</option>
-                  <option value="方案咨询">方案咨询</option>
-                  <option value="批量采购与报价">批量采购与报价</option>
-                  <option value="ODM / OEM 定制">ODM / OEM 定制</option>
-                  <option value="技术支持">技术支持</option>
-                  <option value="其他">其他</option>
-                </select>
-              </div>
-              <div class="form-field">
-                <label for="model">意向产品 / 型号</label>
-                <input id="model" name="model" type="text" placeholder="如：全志T736核心板" />
-              </div>
-            </div>
-
-            <div class="form-field">
-              <label for="message">需求描述</label>
-              <textarea id="message" name="message" rows="5" placeholder="请简要描述您的项目背景、预计用量、交期或其他需求"></textarea>
-            </div>
-
-            <button class="btn btn--primary btn--lg contact-form__submit" type="submit">
-              提交需求
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
-            </button>
-
-            <p class="form-status" id="form-status" role="status" aria-live="polite" hidden></p>
-            <p class="form-hint">提交后将调用您的邮件客户端，将需求发送至 {site.salesEmail}；您也可以直接致电销售热线 {site.hotline}。</p>
-          </form>
-        </div>
+      <div class="contact__form-wrap">
+        <h2>给我们留言</h2>
+        <p class="contact__form-desc">填写后点击下方按钮，将自动打开邮件客户端发送。</p>
+        <form id="contact-form" class="contact-form">
+          <div class="row">
+            <label>
+              <span>您的称呼</span>
+              <input id="name" name="name" type="text" placeholder="怎么称呼您" required />
+            </label>
+            <label>
+              <span>联系方式</span>
+              <input id="contact" name="contact" type="text" placeholder="手机号 / 邮箱 / 微信" required />
+            </label>
+          </div>
+          <label>
+            <span>咨询主题</span>
+            <select id="topic" name="topic">
+              <option value="项目咨询" {defaultTopic === '项目咨询' ? 'selected' : ''}>项目咨询</option>
+              {SERVICES.map((s) => (
+                <option value={`${s.name}咨询`} selected={defaultTopic === `${s.name}咨询`}>{s.name}咨询</option>
+              ))}
+              <option value="合作洽谈" {defaultTopic === '合作洽谈' ? 'selected' : ''}>合作洽谈</option>
+              <option value="其他" {defaultTopic === '其他' ? 'selected' : ''}>其他</option>
+            </select>
+          </label>
+          <label>
+            <span>需求描述</span>
+            <textarea id="message" name="message" rows="7" required>{defaultMessage}</textarea>
+          </label>
+          <button class="btn btn--primary btn--lg" type="submit">
+            发送邮件
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+          </button>
+        </form>
       </div>
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  .contact-section {
-    padding-top: 56px;
+  .page-hero {
+    position: relative; overflow: hidden; color: #fff;
+    background: linear-gradient(120deg, #0b1b33 0%, #0c3a63 100%);
+    padding: 66px 0 68px;
   }
-  .contact-grid {
-    display: grid;
-    grid-template-columns: 1fr 1.1fr;
-    gap: 48px;
-    align-items: start;
+  .page-hero::after {
+    content: ''; position: absolute; right: -120px; top: -180px;
+    width: 520px; height: 520px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(92, 224, 176, 0.18), transparent 68%);
   }
-  .contact-info h2 {
-    font-size: clamp(24px, 2.6vw, 32px);
-    margin-bottom: 10px;
+  .page-hero .container { position: relative; z-index: 1; }
+  .page-hero h1 { color: #fff; font-size: clamp(30px, 3.4vw, 42px); margin-bottom: 12px; }
+  .page-hero p { color: #bcd4ea; font-size: 15.5px; }
+  .eyebrow--light { color: #5ce0b0; }
+  .eyebrow--light::before { background: #5ce0b0; }
+  .contact__grid {
+    display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 52px; align-items: start;
   }
-  .contact-info__lead {
-    color: var(--muted);
-    margin-bottom: 26px;
+  .contact__cards { display: flex; flex-direction: column; gap: 16px; }
+  .contact-card {
+    display: flex; gap: 16px; align-items: flex-start;
+    padding: 22px 24px; border: 1px solid var(--border);
+    border-radius: var(--radius-lg); background: #fff;
   }
-  .contact-list {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-    margin-bottom: 32px;
+  .contact-card__icon {
+    flex: none; display: flex; align-items: center; justify-content: center;
+    width: 50px; height: 50px; border-radius: 12px;
+    background: var(--bg-gray); color: var(--blue-primary);
   }
-  .contact-list li {
-    display: flex;
-    gap: 14px;
-    padding: 18px 18px;
-    background: var(--bg-gray);
-    border-radius: var(--radius-lg);
-    border: 1px solid transparent;
-    transition: all 0.2s ease;
+  .contact-card h2 { font-size: 16px; margin-bottom: 6px; }
+  .contact-card p { font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+  .contact-card a { color: var(--blue-primary); font-weight: 600; }
+  .contact-card a:hover { text-decoration: underline; }
+  .contact__note {
+    padding: 20px 24px; border-radius: var(--radius-lg);
+    background: var(--bg-gray); border: 1px solid var(--border);
   }
-  .contact-list li:hover {
-    border-color: rgba(0, 64, 152, 0.2);
-    background: #fff;
+  .contact__note strong { font-size: 14px; color: var(--ink); }
+  .contact__note p { font-size: 12.5px; color: var(--muted); line-height: 1.8; margin-top: 6px; }
+  .contact__form-wrap {
+    padding: 32px; border: 1px solid var(--border);
+    border-radius: var(--radius-lg); background: #fff;
     box-shadow: var(--shadow);
   }
-  .contact-list__icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 42px;
-    height: 42px;
-    flex: none;
-    border-radius: 10px;
-    background: var(--blue-primary);
-    color: #fff;
+  .contact__form-wrap h2 { font-size: 22px; margin-bottom: 6px; }
+  .contact__form-desc { font-size: 12.5px; color: var(--muted); margin-bottom: 22px; }
+  .contact-form { display: flex; flex-direction: column; gap: 16px; }
+  .contact-form .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .contact-form label { display: flex; flex-direction: column; gap: 7px; }
+  .contact-form label > span { font-size: 13px; font-weight: 600; color: var(--ink); }
+  .contact-form input, .contact-form select, .contact-form textarea {
+    width: 100%; padding: 11px 13px;
+    border: 1px solid var(--border); border-radius: var(--radius);
+    background: #fff; color: var(--ink); font: inherit; font-size: 13.5px;
   }
-  .contact-list__label {
-    display: block;
-    font-size: 12.5px;
-    color: var(--muted);
-    margin-bottom: 4px;
+  .contact-form textarea { resize: vertical; min-height: 150px; line-height: 1.7; }
+  .contact-form input:focus, .contact-form select:focus, .contact-form textarea:focus {
+    outline: none; border-color: var(--blue-primary); box-shadow: 0 0 0 3px rgba(12, 123, 224, 0.1);
   }
-  .contact-list p {
-    font-size: 15px;
-    color: var(--ink);
-    font-weight: 600;
-    line-height: 1.7;
-  }
-  .contact-list a {
-    color: var(--blue-primary);
-  }
-  .contact-list a:hover {
-    text-decoration: underline;
-  }
-
-  .contact-process h3 {
-    font-size: 16px;
-    margin-bottom: 14px;
-  }
-  .contact-process ol {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-  .contact-process li {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 7px 12px;
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    font-size: 13px;
-    color: var(--text);
-    background: #fff;
-  }
-  .contact-process b {
-    color: var(--blue-primary);
-    font-size: 11.5px;
-    font-weight: 800;
-  }
-
-  /* 表单 */
-  .contact-form-wrap {
-    background: #fff;
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    box-shadow: 0 14px 36px rgba(7, 21, 43, 0.08);
-    padding: 32px 30px;
-  }
-  .contact-form h2 {
-    font-size: 22px;
-    margin-bottom: 6px;
-  }
-  .contact-form__sub {
-    font-size: 13.5px;
-    color: var(--muted);
-    margin-bottom: 22px;
-  }
-  .contact-form__sub span,
-  .form-field label span {
-    color: var(--red-accent);
-  }
-  .form-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-  }
-  .form-field {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    margin-bottom: 16px;
-  }
-  .form-field label {
-    font-size: 13.5px;
-    font-weight: 600;
-    color: var(--ink);
-  }
-  .form-field input,
-  .form-field select,
-  .form-field textarea {
-    width: 100%;
-    font-family: inherit;
-    font-size: 14px;
-    color: var(--ink);
-    background: #fbfcfe;
-    border: 1px solid #d5dde8;
-    border-radius: var(--radius);
-    padding: 0 12px;
-    height: 44px;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
-  }
-  .form-field textarea {
-    height: auto;
-    padding: 10px 12px;
-    resize: vertical;
-    min-height: 120px;
-    line-height: 1.7;
-  }
-  .form-field input:focus,
-  .form-field select:focus,
-  .form-field textarea:focus {
-    outline: none;
-    border-color: var(--blue-primary);
-    background: #fff;
-    box-shadow: 0 0 0 3px rgba(0, 64, 152, 0.12);
-  }
-  .form-field input:user-invalid,
-  .form-field select:user-invalid {
-    border-color: var(--red-accent);
-  }
-  .form-field input::placeholder,
-  .form-field textarea::placeholder {
-    color: #94a3b8;
-  }
-  .contact-form__submit {
-    width: 100%;
-    margin-top: 4px;
-  }
-  .form-status {
-    margin-top: 14px;
-    padding: 12px 14px;
-    border-radius: var(--radius);
-    background: #ecfdf5;
-    border: 1px solid #a7f3d0;
-    color: #065f46;
-    font-size: 13.5px;
-    line-height: 1.7;
-  }
-  .form-status.is-error {
-    background: #fef2f2;
-    border-color: #fecaca;
-    color: #991b1b;
-  }
-  .form-hint {
-    margin-top: 12px;
-    font-size: 12.5px;
-    color: var(--muted);
-    line-height: 1.7;
-  }
-
-  @media (max-width: 1000px) {
-    .contact-grid {
-      grid-template-columns: 1fr;
-      gap: 34px;
-    }
-  }
+  .contact-form button { align-self: flex-start; margin-top: 4px; }
+  @media (max-width: 960px) { .contact__grid { grid-template-columns: 1fr; } }
   @media (max-width: 600px) {
-    .contact-form-wrap {
-      padding: 24px 18px;
-    }
-    .form-row {
-      grid-template-columns: 1fr;
-      gap: 0;
-    }
+    .contact-form .row { grid-template-columns: 1fr; }
+    .contact__form-wrap { padding: 22px; }
   }
 </style>
 
-<script is:inline define:vars={{ productMap, solutionMap }}>
-  window.addEventListener('DOMContentLoaded', () => {
-    const params = new URLSearchParams(window.location.search);
-    const model = document.getElementById('model');
-    const topic = document.getElementById('topic');
-    const message = document.getElementById('message');
-
-    const productSlug = params.get('product');
-    const solutionSlug = params.get('solution');
-
-    if (productSlug && productMap[productSlug]) {
-      if (model) model.value = productMap[productSlug];
-      if (topic) topic.value = '申请样品';
-      if (message && !message.value) {
-        message.value = '您好，我想申请「' + productMap[productSlug] + '」的开发板 / 样品，请提供报价与交期，谢谢。';
-      }
-    } else if (solutionSlug && solutionMap[solutionSlug]) {
-      if (topic) topic.value = '方案咨询';
-      if (message && !message.value) {
-        message.value = '您好，我想咨询「' + solutionMap[solutionSlug] + '」，请提供方案资料与推荐硬件配置，谢谢。';
-      }
-    }
-  });
-</script>
-
 <script>
-  const form = document.getElementById('contact-form') as HTMLFormElement | null;
-  const status = document.getElementById('form-status');
-
-  const showStatus = (text: string, isError = false) => {
-    if (!status) return;
-    status.textContent = text;
-    status.hidden = false;
-    status.classList.toggle('is-error', isError);
+  // 根据 URL 参数预填咨询主题与留言（构建后的静态页需在客户端读取）
+  const params = new URLSearchParams(window.location.search);
+  const service = params.get('service');
+  const services: Record<string, { name: string; summary: string }> = {
+    'software-development': { name: '软件开发', summary: '应用软件定制开发，从需求到交付全流程保障，满足企业个性化业务场景。' },
+    'technical-consulting': { name: '技术服务与咨询', summary: '技术开发、咨询、交流、转让与推广，提供信息技术咨询及网络技术服务。' },
+    'network-integration': { name: '网络工程与集成', summary: '承包计算机网络工程，计算机软硬件及网络系统成果转让与系统集成。' },
+    operations: { name: '运维技术服务', summary: '云环境部署、Linux 运维、数据库管理、应用上线与轻量开发，远程交付，按需评估报价。' },
   };
+  const topicEl = document.getElementById('topic') as HTMLSelectElement | null;
+  const messageEl = document.getElementById('message') as HTMLTextAreaElement | null;
+  if (service && services[service]) {
+    const s = services[service];
+    if (topicEl) topicEl.value = `${s.name}咨询`;
+    if (messageEl) messageEl.value = `您好，我想咨询「${s.name}」相关服务。\n\n${s.summary}\n\n我的需求：`;
+  }
 
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
   form?.addEventListener('submit', (e) => {
     e.preventDefault();
-    if (!form.checkValidity()) {
-      form.reportValidity();
-      showStatus('请先完整填写必填信息（姓名、联系电话、需求类型）。', true);
-      return;
-    }
-    const data = new FormData(form);
-    const get = (k: string) => String(data.get(k) ?? '').trim();
-
-    const subject = `【官网询价】${get('topic')} - ${get('model') || get('name')}`;
+    const val = (id: string) => (document.getElementById(id) as HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement)?.value ?? '';
+    const subject = `[云极致官网咨询] ${val('topic')} - ${val('name')}`;
     const body = [
-      `姓名：${get('name')}`,
-      `公司：${get('company') || '（未填写）'}`,
-      `电话：${get('phone')}`,
-      `邮箱：${get('email') || '（未填写）'}`,
-      `需求类型：${get('topic')}`,
-      `意向产品：${get('model') || '（未填写）'}`,
+      `称呼：${val('name')}`,
+      `联系方式：${val('contact')}`,
+      `咨询主题：${val('topic')}`,
       '',
       '需求描述：',
-      get('message') || '（未填写）',
-    ].join('\r\n');
-
-    const mailto = `mailto:sales@weathink.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    showStatus('正在为您打开邮件客户端，请确认发送即可。如未自动打开，请直接发送邮件至 sales@weathink.com 或致电 15906719369。');
-    window.location.href = mailto;
+      val('message'),
+    ].join('\n');
+    window.location.href = `mailto:lhh@yunmax.cn?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   });
 </script>
