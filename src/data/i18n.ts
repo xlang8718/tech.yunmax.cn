@@ -280,12 +280,14 @@ export const EN: Record<string, string> = {
   '近日，志芯科技（Zhixin）凭借深厚的硬件研发实力与出色的产品表现，其核心力作——T153 工控板成功入选“全志在线”生态伙伴。':
     'Recently, Zhixin, recognized for deep hardware R&D expertise and outstanding products, saw its flagship T153 Industrial SBC selected as an "Allwinner Online" ecosystem partner.',
   '阅读全文': 'Read More',
-  '2026开工大吉': 'Happy New Work Year 2026',
-  '志芯科技携新春的喜气，祝大家开工大吉！愿丙午马年的蓬勃朝气，伴随每一位合作伙伴与同事，在新的一年里策马扬鞭、再创佳绩。':
-    'Zhixin wishes everyone a prosperous start to the new year! May the vitality of the Year of the Horse bring every partner and colleague success in the year ahead.',
-  '志芯科技2026春节放假通知': 'Zhixin 2026 Spring Festival Holiday Notice',
-  '马踏春风迎盛世，人欢家笑庆丰年。春节将至，志芯科技全体员工祝您新春快乐、阖家幸福！现将公司 2026 年春节放假安排通知如下。':
-    'As Spring Festival approaches, all of us at Zhixin wish you a joyful new year and happiness for your family. The 2026 holiday schedule is announced below.',
+  '半导体行业库存趋于正常化 瑞银首推德州仪器、瑞萨电子':
+    'Semiconductor Inventory Normalizes; UBS Top Picks: TI and Renesas',
+  '智通财经 APP 获悉，瑞银发表研究报告指出，半导体行业库存正趋于正常化，首推德州仪器与瑞萨电子，认为其在工业与汽车领域的长期需求具备韧性。':
+    'According to a UBS research note, semiconductor inventory is normalizing, with Texas Instruments and Renesas named top picks for resilient long-term industrial and automotive demand.',
+  '易观分析-关于2025年AI产业十大发展趋势的报告':
+    'Analysys: Top 10 AI Industry Development Trends for 2025',
+  '易观分析发布《2025 年 AI 产业发展十大趋势》，指出端侧 AI 与行业大模型加速落地，边缘算力需求持续攀升。':
+    'Analysys released its "Top 10 AI Industry Trends 2025," highlighting accelerating adoption of on-device AI and industry models, and rising demand for edge computing power.',
 
   // ---------- CTA / 页脚 ----------
   '开启您的合作之旅': 'Start Your Project With Us',

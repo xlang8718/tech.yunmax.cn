@@ -34,34 +34,6 @@ export const NEWS: NewsItem[] = [
     featured: true,
   },
   {
-    slug: '2026-new-year-start',
-    title: '2026开工大吉',
-    category: 'gongsi',
-    date: '2026-02-24',
-    image: '/images/news/n_2026_start.jpg',
-    excerpt: '志芯科技携新春的喜气，祝大家开工大吉！愿丙午马年的蓬勃朝气，伴随每一位合作伙伴与同事，在新的一年里策马扬鞭、再创佳绩。',
-    content: [
-      '志芯科技携新春的喜气，祝大家开工大吉！',
-      '愿丙午马年的蓬勃朝气，伴随每一位合作伙伴与同事，在新的一年里策马扬鞭、再创佳绩。',
-      '新的一年，志芯科技将继续深耕工业级 ARM 核心板、工控板与嵌入式定制服务，以更优质的产品与更高效的技术支持，回馈广大客户的信任与支持。',
-    ],
-    featured: true,
-  },
-  {
-    slug: '2026-spring-festival',
-    title: '志芯科技2026春节放假通知',
-    category: 'gongsi',
-    date: '2026-02-11',
-    image: '/images/news/n_2026_cny.jpg',
-    excerpt: '马踏春风迎盛世，人欢家笑庆丰年。春节将至，志芯科技全体员工祝您新春快乐、阖家幸福！现将公司 2026 年春节放假安排通知如下。',
-    content: [
-      '马踏春风迎盛世，人欢家笑庆丰年。春节将至，志芯科技全体员工祝您新春快乐、阖家幸福！',
-      '放假期间，公司将暂停发货与部分技术支持服务，给您带来的不便敬请谅解。如遇紧急事项，可通过销售邮箱 sales@zhixin.com 留言，我们将在节后第一时间与您联系。',
-      '感谢您一直以来对志芯科技的信任与支持，祝您在新的一年里马到成功、万事如意！',
-    ],
-    featured: true,
-  },
-  {
     slug: 'semiconductor-inventory-normalize',
     title: '半导体行业库存趋于正常化 瑞银首推德州仪器、瑞萨电子',
     category: 'hangye',
@@ -74,6 +46,7 @@ export const NEWS: NewsItem[] = [
       '报告认为，随着工业与汽车电子需求逐步回暖，模拟芯片与微控制器厂商的渠道库存已回归健康水平，长期需求具备韧性。',
       '志芯科技长期深耕 TI、瑞萨、全志与瑞芯微等原厂生态，持续跟进主控芯片生命周期与供货策略，为客户提供稳定的工业级硬件平台与长周期供货保障。',
     ],
+    featured: true,
   },
   {
     slug: 'g2l-power-cycle-test',
@@ -169,6 +142,7 @@ export const NEWS: NewsItem[] = [
       '报告认为，随着模型轻量化与 NPU 算力普及，越来越多推理任务将从云端下沉至终端与边缘设备，工业质检、智能安防、医疗辅助诊断等场景将率先规模化。',
       '志芯科技全志 T736、瑞芯微 RK3588J 等平台内置 4~6TOPS NPU，可为端侧 AI 应用提供高能效算力支撑。',
     ],
+    featured: true,
   },
   {
     slug: 'humanoid-robot-market',
