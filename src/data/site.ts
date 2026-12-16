@@ -11,8 +11,8 @@ export const site = {
     '志芯科技（Zhixin）专注工业级 ARM 核心板、工控主板、工业网关与嵌入式定制服务，产品覆盖全志、瑞芯微、瑞萨、TI、NXP 平台，广泛应用于工业控制、新能源、智慧医疗、环境监测与新零售。',
   keywords:
     'ARM工控板,ARM核心板,开发板,核心板,单片机,嵌入式解决方案,工业网关,工控机,全志T736,全志T153,瑞芯微RK3588J,瑞芯微RK3568J,瑞萨RZ/G2L,TI AM62xx',
-  hotline: '15906719369',
-  salesPhone: '18357123328',
+  hotline: '18888888888',
+  salesPhone: '18888888888',
   salesEmail: 'sales@zhixin.com',
   supportEmail: 'support@zhixin.com',
   address: '浙江省杭州市',
