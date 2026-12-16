@@ -1,0 +1,371 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { SOLUTIONS, SOLUTION_CATEGORIES, getSolution } from '../../data/solutions';
+import { getProduct } from '../../data/products';
+
+export async function getStaticPaths() {
+  return SOLUTIONS.map((solution) => ({ params: { slug: solution.slug }, props: { solution } }));
+}
+
+const { solution } = Astro.props;
+const cat = SOLUTION_CATEGORIES[solution.category];
+const relatedProducts = solution.related.map((slug) => getProduct(slug)).filter(Boolean);
+const others = SOLUTIONS.filter((s) => s.slug !== solution.slug)
+  .sort((a, b) => Number(b.category === solution.category) - Number(a.category === solution.category) || a.order - b.order)
+  .slice(0, 3);
+---
+
+<BaseLayout
+  title={`${solution.title} - ${cat.label}解决方案`}
+  description={`${solution.title}：${solution.desc}`}
+>
+  <section class="page-hero">
+    <div class="container page-hero__inner">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="/">首页</a>
+        <span class="breadcrumb__sep">/</span>
+        <a href="/solutions/">解决方案</a>
+        <span class="breadcrumb__sep">/</span>
+        <a href={`/solutions/#${solution.category}`}>{cat.label}</a>
+        <span class="breadcrumb__sep">/</span>
+        <span class="breadcrumb__current">{solution.title}</span>
+      </nav>
+      <div class="sd-tags">
+        <span class="tag tag--blue">{cat.label}</span>
+        <span class="tag tag--outline">{solution.tag}</span>
+      </div>
+      <h1>{solution.title}</h1>
+      <p>{solution.desc}</p>
+    </div>
+  </section>
+
+  <section class="section sd-main">
+    <div class="container">
+      <div class="sd-layout">
+        <div class="sd-content">
+          <figure class="sd-figure">
+            <img src={solution.image} alt={solution.title} width="760" height="470" loading="eager" decoding="async" />
+          </figure>
+
+          <h2 class="sd-h2">方案概述</h2>
+          <div class="prose">
+            {solution.overview.map((p) => <p>{p}</p>)}
+          </div>
+
+          <h2 class="sd-h2">核心亮点</h2>
+          <div class="sd-highlights">
+            {solution.highlights.map((h, i) => (
+              <div class="sd-highlight">
+                <span class="sd-highlight__no">{String(i + 1).padStart(2, '0')}</span>
+                <h3>{h.title}</h3>
+                <p>{h.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <aside class="sd-aside">
+          <div class="sd-box sd-box--platform">
+            <p class="sd-box__eyebrow">RECOMMENDED PLATFORM</p>
+            <h3>推荐硬件平台</h3>
+            <p class="sd-box__platform">{solution.platform}</p>
+            <p class="sd-box__desc">基于工业级核心板 / 工控板平台，提供长期稳定供货与软硬件定制支持。</p>
+            <a class="btn btn--primary" href={`/contact/?solution=${solution.slug}`}>获取方案资料与报价</a>
+          </div>
+          <div class="sd-box">
+            <h3 class="sd-box__title">方案关键词</h3>
+            <ul class="sd-keys">
+              <li>{cat.label}</li>
+              <li>{solution.tag}</li>
+              <li>工业级宽温</li>
+              <li>长周期供货</li>
+              <li>ODM / OEM 定制</li>
+            </ul>
+          </div>
+          <div class="sd-box sd-box--contact">
+            <h3 class="sd-box__title">方案咨询</h3>
+            <p>销售热线 <strong>15906719369</strong></p>
+            <p>邮箱 <a href="mailto:sales@zhixin.com">sales@zhixin.com</a></p>
+            <a class="btn btn--outline btn--sm" href="/contact/">在线留言</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  {relatedProducts.length > 0 && (
+    <section class="section section--gray">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__main">
+            <p class="eyebrow">RELATED HARDWARE</p>
+            <h2>方案推荐硬件平台</h2>
+            <p>以下标准型号可直接用于本方案评估与打样，支持申请样品</p>
+          </div>
+          <a class="btn btn--outline" href="/products/">查看全部产品</a>
+        </div>
+        <div class="sd-products">
+          {relatedProducts.map((p) => p && <ProductCard product={p} />)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__main">
+          <p class="eyebrow">MORE SOLUTIONS</p>
+          <h2>更多行业解决方案</h2>
+        </div>
+        <a class="btn btn--outline" href="/solutions/">查看全部方案</a>
+      </div>
+      <div class="sd-other">
+        {others.map((s) => (
+          <a class="sd-other__item" href={`/solutions/${s.slug}/`}>
+            <span class="tag tag--soft">{SOLUTION_CATEGORIES[s.category].label}</span>
+            <h3>{s.title}</h3>
+            <p>{s.desc}</p>
+            <span class="link-more">查看方案详解 →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title="需要针对您的项目定制方案？" desc="提交项目背景与需求，方案顾问将为您提供选型建议与评估样品" />
+</BaseLayout>
+
+<style>
+  .sd-tags {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .sd-tags .tag--outline {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.3);
+    color: #e2e8f0;
+  }
+  .sd-main {
+    padding-top: 56px;
+  }
+  .sd-layout {
+    display: grid;
+    grid-template-columns: 1.7fr 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+  .sd-figure {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    margin-bottom: 34px;
+    background: #e8eef6;
+    box-shadow: var(--shadow);
+  }
+  .sd-figure img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+  .sd-h2 {
+    font-size: 22px;
+    margin: 0 0 16px;
+    padding-left: 14px;
+    border-left: 4px solid var(--blue-primary);
+    line-height: 1.3;
+  }
+  .sd-content .prose {
+    margin-bottom: 38px;
+  }
+  .sd-highlights {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .sd-highlight {
+    padding: 20px 18px;
+    background: var(--bg-gray);
+    border-radius: var(--radius-lg);
+    border-top: 2px solid var(--blue-primary);
+  }
+  .sd-highlight__no {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--blue-primary);
+    font-variant-numeric: tabular-nums;
+  }
+  .sd-highlight h3 {
+    font-size: 15.5px;
+    margin: 8px 0 6px;
+  }
+  .sd-highlight p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .sd-aside {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    position: sticky;
+    top: calc(var(--header-h) + 20px);
+  }
+  .sd-box {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 24px 22px;
+    box-shadow: var(--shadow);
+  }
+  .sd-box__eyebrow {
+    font-size: 10.5px !important;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--blue-accent) !important;
+    margin-bottom: 6px !important;
+  }
+  .sd-box h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+  }
+  .sd-box__platform {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--blue-primary);
+    line-height: 1.45;
+    margin-bottom: 10px;
+    word-break: break-word;
+  }
+  .sd-box__desc {
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.75;
+    margin-bottom: 18px;
+  }
+  .sd-box .btn {
+    width: 100%;
+  }
+  .sd-box__title {
+    font-size: 15.5px !important;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 14px !important;
+  }
+  .sd-keys {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .sd-keys li {
+    font-size: 12.5px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: var(--bg-gray);
+    color: var(--text);
+  }
+  .sd-box--contact p {
+    font-size: 13.5px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .sd-box--contact strong {
+    color: var(--ink);
+  }
+  .sd-box--contact a {
+    color: var(--blue-primary);
+  }
+  .sd-box--contact .btn {
+    margin-top: 12px;
+    width: auto;
+  }
+  .sd-box--platform {
+    background: linear-gradient(160deg, #07152b 0%, #0b2a63 60%, #004098 100%);
+    color: #cbd5e1;
+    border: 0;
+  }
+  .sd-box--platform h3 {
+    color: #fff;
+  }
+  .sd-box--platform .sd-box__platform {
+    color: #7dd3fc;
+  }
+  .sd-box--platform .sd-box__desc {
+    color: #94a3b8;
+  }
+  .sd-box--platform .btn--primary {
+    background: #fff;
+    color: var(--blue-primary);
+    box-shadow: none;
+  }
+  .sd-box--platform .btn--primary:hover {
+    background: #e0f2fe;
+    color: var(--blue-primary);
+  }
+
+  .sd-products {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+  .sd-other {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .sd-other__item {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 22px 22px 20px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: #fff;
+    transition: all 0.25s ease;
+  }
+  .sd-other__item:hover {
+    border-color: rgba(0, 64, 152, 0.3);
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-3px);
+  }
+  .sd-other__item .tag {
+    align-self: flex-start;
+  }
+  .sd-other__item h3 {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .sd-other__item p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  @media (max-width: 1000px) {
+    .sd-layout {
+      grid-template-columns: 1fr;
+    }
+    .sd-aside {
+      position: static;
+    }
+    .sd-products,
+    .sd-other {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 680px) {
+    .sd-highlights,
+    .sd-products,
+    .sd-other {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

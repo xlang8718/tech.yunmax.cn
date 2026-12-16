@@ -1,54 +1,220 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Icon from '../../components/Icon.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import { site } from '../../data/site';
+import { PRODUCTS, CATEGORY_META, type ProductCategory } from '../../data/products';
 
-const topics = [
-  { title: '云环境部署', desc: '阿里云 / 腾讯云 / 云服务器初始化、环境搭建、域名与 SSL 证书配置', icon: 'cloud' },
-  { title: 'Linux 运维', desc: '系统安装配置、环境部署、权限与安全加固、故障排查、性能优化', icon: 'terminal' },
-  { title: '数据库管理', desc: 'MySQL / Redis 安装、备份、主从、迁移与日常维护', icon: 'database' },
-  { title: '应用部署上线', desc: '项目上线、调试、反向代理、监控、日志与备份方案', icon: 'server' },
-  { title: '轻量开发', desc: 'Shell / Python 脚本、小工具、自动化任务与功能小定制', icon: 'code' },
-  { title: '网络与集成', desc: '网络工程、软硬件部署、系统集成与成果转让', icon: 'network' },
+const REPORTS = [
+  {
+    title: '瑞萨G2L A55核心板反复上下电测试报告',
+    tag: '可靠性测试',
+    platform: 'Renesas RZ/G2L',
+    date: '2025-02-21',
+    desc: '验证核心板在长期频繁掉电、上电冲击下的启动稳定性与系统可靠性。',
+    href: '/news/g2l-power-cycle-test/',
+    linkText: '阅读报告',
+  },
+  {
+    title: '瑞萨G2L A55核心板内存读写速率测试报告',
+    tag: '性能测试',
+    platform: 'Renesas RZ/G2L',
+    date: '2025-02-21',
+    desc: '评估核心板在工业数据采集与边缘计算场景下的内存带宽表现。',
+    href: '/news/g2l-memory-bandwidth-test/',
+    linkText: '阅读报告',
+  },
+  {
+    title: '全志T736工业核心板宽温与 8K 解码实测报告',
+    tag: '旗舰新品实测',
+    platform: 'Allwinner T736',
+    date: '2026',
+    desc: '-40℃~+85℃ 工业级宽温运行验证、4TOPS NPU 端侧推理与 8K 超高清视频硬解实测数据。',
+    href: '/products/t736-som/',
+    linkText: '查看产品页',
+  },
+  {
+    title: '瑞萨G2L 工业级核心板宽温稳定性测试报告',
+    tag: '宽温测试',
+    platform: 'Renesas RZ/G2L',
+    date: '持续更新',
+    desc: '符合 -40℃~+85℃ 宽温标准，覆盖高温老化与低温启动全流程验证。',
+    href: '/contact/',
+    linkText: '联系获取',
+  },
+  {
+    title: '瑞芯微 RK3588J 核心板 NPU 6TOPS 推理实测报告',
+    tag: '边缘 AI 测试',
+    platform: 'Rockchip RK3588J',
+    date: '持续更新',
+    desc: '多精度混合推理实测，覆盖视觉识别与边缘计算服务器典型负载。',
+    href: '/contact/',
+    linkText: '联系获取',
+  },
 ];
+
+const DATASHEETS = [
+  { platform: '全志 T736', doc: '核心板 / 工控板数据手册、硬件设计指南、引脚定义', cat: 'allwinner' },
+  { platform: '全志 T153', doc: '核心板 / 工控板数据手册、底板参考原理图', cat: 'allwinner' },
+  { platform: '瑞芯微 RK3588J', doc: '核心板 / 工控板 / 工控机规格书与封装资料', cat: 'rockchip' },
+  { platform: '瑞芯微 RK3568J', doc: '核心板 / 工控板 / 网关 / 车载主机规格书', cat: 'rockchip' },
+  { platform: '瑞萨 RZ/G2L', doc: '核心板 / 工控板 / 网关数据手册与 188Pin 封装图', cat: 'renesas' },
+  { platform: 'TI AM62xx', doc: '核心板 / 工控板数据手册与硬件设计指南', cat: 'ti' },
+  { platform: 'TI AM335x', doc: '核心板 / 医疗主板 / 网关数据手册', cat: 'ti' },
+  { platform: 'NXP i.MX6', doc: '核心板 / 网关数据手册与 DIMM 封装资料', cat: 'nxp' },
+];
+
+const SHARES = [
+  {
+    title: '关于SOM核心板选型建议',
+    desc: '对比 B2B 连接器封装与邮票孔封装的特点，从性能、算力、接口、生态与供货周期五个维度给出选型建议。',
+    href: '/news/som-selection-guide/',
+    tag: '选型指南',
+  },
+  {
+    title: '瑞萨G2L A55核心板反复上下电测试报告',
+    desc: '从测试目的、测试方法到测试结论，完整呈现工业级核心板的可靠性验证过程。',
+    href: '/news/g2l-power-cycle-test/',
+    tag: '研发实战',
+  },
+  {
+    title: '瑞萨G2L A55核心板内存读写速率测试报告',
+    desc: 'Linux 环境下连续读、连续写与拷贝带宽的实测方法与结果分析。',
+    href: '/news/g2l-memory-bandwidth-test/',
+    tag: '研发实战',
+  },
+];
+
+const CATS: ProductCategory[] = ['hexinban', 'danban', 'wangguan', 'peijian'];
 ---
 
-<BaseLayout title="知识库" description="云极致运维知识库，涵盖云环境部署、Linux 运维、数据库管理、应用上线、自动化脚本与系统集成等实践笔记。">
+<BaseLayout
+  title="技术支持与资源中心 - 测试报告、数据手册与技术分享"
+  description="志芯科技技术支持与资源中心：工业级核心板测试报告、产品数据手册与硬件设计资料、SOM 选型建议与研发实战笔记。"
+>
   <section class="page-hero">
-    <div class="container">
-      <p class="eyebrow eyebrow--light">KNOWLEDGE BASE · 知识库</p>
-      <h1>运维知识与实践笔记</h1>
-      <p>把部署、排障与日常维护中的经验沉淀下来，让技术更可复用。</p>
+    <div class="container page-hero__inner">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="/">首页</a>
+        <span class="breadcrumb__sep">/</span>
+        <span class="breadcrumb__current">技术支持</span>
+      </nav>
+      <h1>技术支持与资源中心</h1>
+      <p>测试报告、数据手册与技术分享，用真实数据与技术实践助力工程师加速项目研发落地</p>
+      <div class="res-anchors">
+        <a href="#reports">测试报告</a>
+        <a href="#datasheets">数据手册</a>
+        <a href="#share">技术分享</a>
+      </div>
     </div>
   </section>
 
-  <section class="section">
+  <!-- 测试报告 -->
+  <section class="section res-section" id="reports">
     <div class="container">
-      <div class="kb__intro">
-        <h2>我们的知识库在外部站点持续更新</h2>
-        <p>点击下方按钮访问运维知识库，查看部署记录、排障过程与实践笔记。</p>
-        <a class="btn btn--primary btn--lg" href={site.knowledgeUrl} target="_blank" rel="noopener noreferrer">
-          访问运维知识库
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"></path></svg>
-        </a>
-      </div>
-
-      <div class="section-head kb__head">
+      <div class="section-head">
         <div class="section-head__main">
-          <p class="eyebrow">TOPICS</p>
-          <h2>知识主题</h2>
-          <p>这些方向，我们长期实践并持续整理</p>
+          <p class="eyebrow">TEST REPORTS</p>
+          <h2>测试报告</h2>
+          <p>全系板卡经过 -40℃~85℃ 宽温环境与万次反复上下电极限稳定性实测，确保工业现场零故障</p>
         </div>
       </div>
-      <div class="kb__grid">
-        {topics.map((t) => (
-          <article class="kb-card">
-            <span class="kb-card__icon"><Icon name={t.icon} size={26} /></span>
-            <h3>{t.title}</h3>
-            <p>{t.desc}</p>
+      <div class="report-grid">
+        {REPORTS.map((r) => (
+          <article class="report-card">
+            <div class="report-card__top">
+              <span class="tag tag--soft">{r.tag}</span>
+              <span class="report-card__platform">{r.platform}</span>
+            </div>
+            <h3>{r.title}</h3>
+            <p>{r.desc}</p>
+            <div class="report-card__foot">
+              <time>{r.date}</time>
+              <a class="link-more" href={r.href}>
+                {r.linkText}
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+              </a>
+            </div>
           </article>
         ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 数据手册 -->
+  <section class="section section--gray res-section" id="datasheets">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__main">
+          <p class="eyebrow">DATASHEETS</p>
+          <h2>数据手册</h2>
+          <p>规格书、硬件设计指南、底板参考原理图与封装资料；完整 PDF 资料请通过销售或技术支持邮箱获取</p>
+        </div>
+        <a class="btn btn--outline" href="/contact/">申请全套资料</a>
+      </div>
+
+      <div class="datasheet-table-wrap">
+        <table class="datasheet-table">
+          <thead>
+            <tr>
+              <th scope="col">芯片平台</th>
+              <th scope="col">可获取资料</th>
+              <th scope="col">对应产品线</th>
+              <th scope="col">获取方式</th>
+            </tr>
+          </thead>
+          <tbody>
+            {DATASHEETS.map((d) => (
+              <tr>
+                <td><strong>{d.platform}</strong></td>
+                <td>{d.doc}</td>
+                <td>
+                  <div class="datasheet-links">
+                    {PRODUCTS.filter((p) => p.brand === d.cat)
+                      .slice(0, 3)
+                      .map((p) => (
+                        <a href={`/products/${p.slug}/`}>{CATEGORY_META[p.category].short} · {p.name}</a>
+                      ))}
+                  </div>
+                </td>
+                <td><a class="btn btn--outline btn--sm" href="/contact/">联系获取</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 技术分享 -->
+  <section class="section res-section" id="share">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__main">
+          <p class="eyebrow">TECH SHARING</p>
+          <h2>技术分享与研发实战笔记</h2>
+          <p>用真实数据与技术实践说话，助力工程师加速项目研发落地</p>
+        </div>
+        <a class="btn btn--outline" href="/news/">更多资讯</a>
+      </div>
+      <div class="share-grid">
+        {SHARES.map((s) => (
+          <a class="share-card" href={s.href}>
+            <span class="tag tag--blue">{s.tag}</span>
+            <h3>{s.title}</h3>
+            <p>{s.desc}</p>
+            <span class="link-more">阅读全文 →</span>
+          </a>
+        ))}
+      </div>
+
+      <div class="res-help">
+        <div>
+          <h3>需要技术支持？</h3>
+          <p>我们的 FAE 团队提供原理图评审、系统移植、驱动调试与量产导入支持。</p>
+        </div>
+        <div class="res-help__actions">
+          <a class="btn btn--primary" href="/contact/">联系技术支持</a>
+          <a class="btn btn--outline" href={`mailto:support@zhixin.com`}>support@zhixin.com</a>
+        </div>
       </div>
     </div>
   </section>
@@ -57,43 +223,229 @@ const topics = [
 </BaseLayout>
 
 <style>
-  .page-hero {
-    position: relative; overflow: hidden; color: #fff;
-    background: linear-gradient(120deg, #0b1b33 0%, #0c3a63 100%);
-    padding: 66px 0 68px;
+  .res-anchors {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
   }
-  .page-hero::after {
-    content: ''; position: absolute; right: -120px; top: -180px;
-    width: 520px; height: 520px; border-radius: 50%;
-    background: radial-gradient(circle, rgba(92, 224, 176, 0.18), transparent 68%);
+  .res-anchors a {
+    padding: 7px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(125, 211, 252, 0.35);
+    background: rgba(56, 189, 248, 0.08);
+    color: #bae6fd;
+    font-size: 13.5px;
+    font-weight: 600;
   }
-  .page-hero .container { position: relative; z-index: 1; }
-  .page-hero h1 { color: #fff; font-size: clamp(30px, 3.4vw, 42px); margin-bottom: 12px; }
-  .page-hero p { color: #bcd4ea; font-size: 15.5px; }
-  .eyebrow--light { color: #5ce0b0; }
-  .eyebrow--light::before { background: #5ce0b0; }
-  .kb__intro {
-    padding: 36px 40px; margin-bottom: 54px;
-    border-radius: var(--radius-lg);
-    background: linear-gradient(135deg, var(--bg-gray), #e5f4ff);
+  .res-anchors a:hover {
+    background: #38bdf8;
+    color: #041225;
+    border-color: #38bdf8;
+  }
+  .res-section {
+    scroll-margin-top: calc(var(--header-h) + 10px);
+  }
+
+  .report-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .report-card {
+    display: flex;
+    flex-direction: column;
+    padding: 22px 22px 20px;
+    background: #fff;
     border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
   }
-  .kb__intro h2 { font-size: 23px; margin-bottom: 8px; }
-  .kb__intro p { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
-  .kb__head { margin-bottom: 26px; }
-  .kb__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  .kb-card {
-    padding: 24px; border: 1px solid var(--border); border-radius: var(--radius-lg);
-    background: #fff; transition: transform 0.25s ease, box-shadow 0.25s ease;
+  .report-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+    border-color: rgba(0, 64, 152, 0.25);
   }
-  .kb-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
-  .kb-card__icon {
-    display: flex; align-items: center; justify-content: center;
-    width: 48px; height: 48px; border-radius: 12px; margin-bottom: 14px;
-    background: var(--bg-gray); color: var(--blue-primary);
+  .report-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
   }
-  .kb-card h3 { font-size: 16px; margin-bottom: 8px; }
-  .kb-card p { font-size: 13px; color: var(--muted); line-height: 1.75; }
-  @media (max-width: 960px) { .kb__grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 640px) { .kb__grid { grid-template-columns: 1fr; } .kb__intro { padding: 26px 22px; } }
+  .report-card__platform {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .report-card h3 {
+    font-size: 16.5px;
+    line-height: 1.5;
+    margin-bottom: 8px;
+  }
+  .report-card p {
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.75;
+    margin-bottom: 18px;
+  }
+  .report-card__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px dashed var(--border);
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  .datasheet-table-wrap {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    overflow-x: auto;
+  }
+  .datasheet-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    min-width: 760px;
+  }
+  .datasheet-table th {
+    text-align: left;
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    background: var(--blue-primary);
+    padding: 14px 18px;
+    white-space: nowrap;
+  }
+  .datasheet-table td {
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--border-soft);
+    vertical-align: middle;
+    line-height: 1.65;
+  }
+  .datasheet-table tr:last-child td {
+    border-bottom: 0;
+  }
+  .datasheet-table tbody tr:hover {
+    background: #f8fbff;
+  }
+  .datasheet-table td strong {
+    color: var(--ink);
+  }
+  .datasheet-links {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 13px;
+  }
+  .datasheet-links a {
+    color: var(--blue-primary);
+  }
+  .datasheet-links a:hover {
+    text-decoration: underline;
+  }
+
+  .share-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .share-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 24px 22px 22px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    transition: all 0.25s ease;
+  }
+  .share-card:hover {
+    border-color: rgba(0, 64, 152, 0.3);
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-3px);
+  }
+  .share-card .tag {
+    align-self: flex-start;
+  }
+  .share-card h3 {
+    font-size: 17px;
+    line-height: 1.5;
+  }
+  .share-card p {
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.75;
+    margin-bottom: 6px;
+  }
+  .share-card .link-more {
+    margin-top: auto;
+  }
+
+  .res-help {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-top: 34px;
+    padding: 26px 30px;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(120deg, #07152b 0%, #0b2a63 60%, #004098 100%);
+    color: #cbd5e1;
+  }
+  .res-help h3 {
+    color: #fff;
+    font-size: 18px;
+    margin-bottom: 5px;
+  }
+  .res-help p {
+    font-size: 13.5px;
+  }
+  .res-help__actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .res-help .btn--outline {
+    background: transparent;
+    border-color: rgba(255, 255, 255, 0.35);
+    color: #fff;
+  }
+  .res-help .btn--outline:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.6);
+    color: #fff;
+  }
+  .res-help .btn--primary {
+    background: #fff;
+    color: var(--blue-primary);
+    box-shadow: none;
+  }
+  .res-help .btn--primary:hover {
+    background: #e0f2fe;
+    color: var(--blue-primary);
+  }
+
+  @media (max-width: 1000px) {
+    .report-grid,
+    .share-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 640px) {
+    .report-grid,
+    .share-grid {
+      grid-template-columns: 1fr;
+    }
+    .res-help {
+      padding: 22px 20px;
+    }
+  }
 </style>

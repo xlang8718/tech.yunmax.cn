@@ -1,34 +1,34 @@
 /* ==========================================================================
-   云极致 YUNMAX — 全局样式系统
-   设计语言：深空蓝 + 品牌蓝 + 生机绿点缀，白色内容区与浅蓝灰交替
+   志芯科技 Zhixin — 全局样式系统
+   设计语言：深邃工业蓝 + 钛金暗蓝 + 科技青点缀，白色内容区与浅灰交替
    ========================================================================== */
 
 :root {
-  /* 品牌色板（沿用云极致官网蓝绿体系） */
-  --blue-dark: #0b1b33;
-  --blue-deep: #0c2440;
-  --blue-primary: #0c7be0;
-  --blue-hover: #0a5fd6;
-  --blue-accent: #12a877;
-  --cyan-glow: #5ce0b0;
-  --red-accent: #ff5a3c;
+  /* 品牌色板 */
+  --blue-dark: #07152b;
+  --blue-deep: #0b1e3c;
+  --blue-primary: #004098;
+  --blue-hover: #0052c2;
+  --blue-accent: #0284c7;
+  --cyan-glow: #38bdf8;
+  --red-accent: #dc2626;
 
   /* 中性色 */
   --ink: #0f172a;
   --text: #334155;
   --muted: #64748b;
   --bg: #ffffff;
-  --bg-gray: #f4f9ff;
-  --border: #dbe7f5;
-  --border-soft: #eaf2fb;
+  --bg-gray: #f4f6f9;
+  --border: #e2e8f0;
+  --border-soft: #eef2f7;
 
   /* 尺寸与阴影 */
   --radius-sm: 4px;
   --radius: 6px;
   --radius-lg: 12px;
-  --shadow-sm: 0 2px 8px rgba(11, 27, 51, 0.05);
+  --shadow-sm: 0 2px 8px rgba(7, 21, 43, 0.05);
   --shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
-  --shadow-hover: 0 16px 32px rgba(12, 123, 224, 0.12);
+  --shadow-hover: 0 16px 32px rgba(0, 44, 108, 0.12);
   --container: 1240px;
   --header-h: 72px;
 
@@ -97,7 +97,7 @@ button {
 }
 
 ::selection {
-  background: rgba(12, 123, 224, 0.16);
+  background: rgba(0, 64, 152, 0.14);
   color: var(--blue-dark);
 }
 

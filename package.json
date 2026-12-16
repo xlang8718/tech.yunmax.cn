@@ -3,7 +3,7 @@
   "type": "module",
   "version": "1.0.0",
   "private": true,
-  "description": "云极致 YUNMAX — 专注企业数字化技术服务的官网（Astro 静态站）",
+  "description": "志芯科技 Zhixin — 工业级 ARM 核心板、工控板与嵌入式解决方案官网（Astro 静态站）",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",

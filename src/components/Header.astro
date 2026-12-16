@@ -21,19 +21,19 @@ const isActive = (href: string) => {
 <div class="top-bar">
   <div class="container top-bar__inner">
     <div class="top-bar__left">
-      <span class="top-bar__badge">服务</span>
+      <span class="top-bar__badge">NEW</span>
       <span class="top-bar__news">
-        远程交付 · 按需报价 · 过程透明：<a href="/services/operations/">IT 运维部署服务</a> 免费评估方案可行性
+        2026 旗舰新品 · <a href="/products/t736-som/">全志 T736 工业核心板</a> 上市：4TOPS NPU · 8K 解码 · 双千兆网口
       </span>
     </div>
     <div class="top-bar__right">
       <span class="top-bar__item">
         <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-        咨询热线：<strong>{site.hotline}</strong>（微信同号）
+        销售热线：<strong>{site.hotline}</strong>
       </span>
-      <a class="top-bar__item top-bar__mail" href={`mailto:${site.email}`}>
+      <a class="top-bar__item top-bar__mail" href={`mailto:${site.salesEmail}`}>
         <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
-        {site.email}
+        {site.salesEmail}
       </a>
     </div>
   </div>
@@ -53,8 +53,6 @@ const isActive = (href: string) => {
               <a
                 class="nav__link"
                 href={item.href}
-                target={'external' in item && item.external ? '_blank' : undefined}
-                rel={'external' in item && item.external ? 'noopener noreferrer' : undefined}
                 aria-current={active ? 'page' : undefined}
                 aria-haspopup={children ? 'true' : undefined}
               >
@@ -68,12 +66,7 @@ const isActive = (href: string) => {
                   <ul class="dropdown__list">
                     {children.map((c) => (
                       <li>
-                        <a
-                          class="dropdown__link"
-                          href={c.href}
-                          target={c.href.startsWith('http') ? '_blank' : undefined}
-                          rel={c.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                        >
+                        <a class="dropdown__link" href={c.href}>
                           <span class="dropdown__label">{c.label}</span>
                           <span class="dropdown__desc">{c.desc}</span>
                         </a>
@@ -129,8 +122,8 @@ const isActive = (href: string) => {
     </ul>
   </nav>
   <div class="mobile-nav__footer">
-      <a class="btn btn--primary" href="/contact/">项目咨询 / 合作洽谈</a>
-    <p>咨询热线 <strong>{site.hotline}</strong>（微信同号） · {site.email}</p>
+    <a class="btn btn--primary" href="/contact/">申请样品 / 方案咨询</a>
+    <p>销售热线 <strong>{site.hotline}</strong> · {site.salesEmail}</p>
   </div>
 </div>
 
@@ -465,7 +458,7 @@ const isActive = (href: string) => {
       min-height: 30px;
     }
     .top-bar__left::after {
-      content: '远程交付 · 按需报价 · 过程透明';
+      content: '2026 旗舰新品 · 全志 T736 核心板上市';
       color: #cbd5e1;
     }
   }

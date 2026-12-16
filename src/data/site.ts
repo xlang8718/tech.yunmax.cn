@@ -1,90 +1,95 @@
-// 云极致（杭州）科技有限公司 — 站点配置（自有内容）
-
+// 站点全局配置：品牌、导航、联系方式、页脚
 export const site = {
-  name: '云极致',
-  nameEn: 'YUNMAX',
-  fullName: '云极致（杭州）科技有限公司',
-  slogan: '专注企业数字化技术服务',
-  heroTitle: '软件 × 技术 打造企业数字化新范式',
-  heroDesc:
-    '云极致科技致力于交付经过实践验证、稳定可靠的技术服务，从软件开发到系统集成与运维，助力企业数字化升级。',
-  footerDesc:
-    '云极致（杭州）科技有限公司专注为企业提供软件与技术解决方案，以务实、诚信、进取的技术服务助力企业成长。',
+  name: '志芯科技',
+  nameEn: 'Zhixin',
+  fullName: '志芯科技',
   domain: 'tech.yunmax.cn',
   url: 'https://tech.yunmax.cn',
-  titleTemplate: '云极致（杭州）科技有限公司 - 专注企业数字化技术服务',
+  slogan: '工业级 ARM 核心板 · 工控板 · 嵌入式解决方案',
+  titleTemplate: '专业提供ARM工控板,开发板,核心板,单片机,嵌入式解决方案,工业网关,工控机 - 志芯科技',
   description:
-    '云极致（杭州）科技有限公司专注企业数字化技术服务，提供软件定制开发、技术服务与咨询、网络工程与集成、IT 运维服务，远程交付、按需报价。',
+    '志芯科技（Zhixin）专注工业级 ARM 核心板、工控主板、工业网关与嵌入式定制服务，产品覆盖全志、瑞芯微、瑞萨、TI、NXP 平台，广泛应用于工业控制、新能源、智慧医疗、环境监测与新零售。',
   keywords:
-    '云极致,云极致科技,yunmax,软件定制开发,技术服务,技术咨询,网络工程,系统集成,IT运维,云环境部署,Linux运维,数据库运维,杭州软件公司',
-  hotline: '18868150989',
-  hotlineLabel: '18868150989',
-  contactName: '林先生',
-  contactWechat: '微信同号',
-  email: 'lhh@yunmax.cn',
+    'ARM工控板,ARM核心板,开发板,核心板,单片机,嵌入式解决方案,工业网关,工控机,全志T736,全志T153,瑞芯微RK3588J,瑞芯微RK3568J,瑞萨RZ/G2L,TI AM62xx',
+  hotline: '15906719369',
+  salesPhone: '18357123328',
+  salesEmail: 'sales@zhixin.com',
+  supportEmail: 'support@zhixin.com',
   address: '浙江省杭州市',
-  knowledgeUrl: 'https://devops.yunmax.cn/',
-  copyright: `© ${new Date().getFullYear()} 云极致（杭州）科技有限公司 版权所有`,
+  icp: '',
+  copyright: `Copyright © ${new Date().getFullYear()} 志芯科技 All Rights Reserved.`,
 } as const;
 
 export const NAV = [
   { label: '首页', href: '/' },
   {
-    label: '产品服务',
-    href: '/services/',
+    label: '产品中心',
+    href: '/products/',
     children: [
-      { label: '软件开发', href: '/services/software-development/', desc: '按需定制，从需求到交付全流程保障' },
-      { label: '技术服务与咨询', href: '/services/technical-consulting/', desc: '技术开发、咨询、交流与转让' },
-      { label: '网络工程与集成', href: '/services/network-integration/', desc: '稳定架构，端到端工程与集成' },
-      { label: '运维技术服务', href: '/services/operations/', desc: '让环境稳定跑起来，有人管' },
+      { label: '核心板 (SOM)', href: '/products/#hexinban', desc: '高性能 ARM 核心板模组，稳定可靠' },
+      { label: '单板 / 开发板 (SBC)', href: '/products/#danban', desc: '丰富接口，工业级单板与开发板' },
+      { label: '工业网关 / 工控机', href: '/products/#wangguan', desc: '工业级加固设计，7×24 小时稳定运行' },
+      { label: '配件', href: '/products/#peijian', desc: '液晶屏模组等配套外设' },
     ],
   },
-  { label: '案例中心', href: '/cases/' },
   {
-    label: '知识库',
-    href: site.knowledgeUrl,
-    external: true,
+    label: '解决方案',
+    href: '/solutions/',
     children: [
-      { label: '运维知识库', href: site.knowledgeUrl, desc: '部署、排障与实践笔记（外部站点）' },
-      { label: '典型服务场景', href: '/cases/', desc: '从真实场景中了解我们的交付方式' },
+      { label: '智慧医疗', href: '/solutions/#yiliao', desc: 'IVD 体外诊断、多参数监护仪' },
+      { label: '新零售', href: '/solutions/#xinlingshou', desc: '自助售卖机、智能存取柜' },
+      { label: '新能源 & 储能', href: '/solutions/#xinnengyuan', desc: '光伏逆变器、充电桩、储能 EMS' },
+      { label: '环境监测', href: '/solutions/#huanjing', desc: '环保数采仪、水质废气监测' },
+      { label: '工业仪表', href: '/solutions/#gongyeyibiao', desc: '工业物联网边缘计算、智能溯源秤' },
+    ],
+  },
+  {
+    label: '技术支持',
+    href: '/resources/',
+    children: [
+      { label: '测试报告', href: '/resources/#reports', desc: '宽温、上下电、内存速率等实测报告' },
+      { label: '数据手册', href: '/resources/#datasheets', desc: '规格书、硬件设计指南与封装资料' },
+      { label: '技术分享', href: '/resources/#share', desc: '选型建议与研发实战笔记' },
     ],
   },
   {
     label: '关于我们',
     href: '/about/',
     children: [
-      { label: '公司简介', href: '/about/', desc: '值得信赖的技术伙伴' },
-      { label: '联系我们', href: '/contact/', desc: '项目咨询与合作洽谈' },
+      { label: '公司简介', href: '/about/', desc: '专注智能设备核心平台研发与制造' },
+      { label: '新闻中心', href: '/news/', desc: '公司动态与行业资讯' },
+      { label: '联系我们', href: '/contact/', desc: '申请样品、方案咨询与技术支持' },
     ],
   },
 ] as const;
 
 export const FOOTER_COLUMNS = [
   {
-    title: '产品服务',
+    title: '产品中心',
     links: [
-      { label: '软件开发', href: '/services/software-development/' },
-      { label: '技术服务与咨询', href: '/services/technical-consulting/' },
-      { label: '网络工程与集成', href: '/services/network-integration/' },
-      { label: '运维技术服务', href: '/services/operations/' },
+      { label: '核心板 (SOM)', href: '/products/#hexinban' },
+      { label: '单板 / 开发板 (SBC)', href: '/products/#danban' },
+      { label: '工业网关 / 工控机', href: '/products/#wangguan' },
+      { label: '配件', href: '/products/#peijian' },
     ],
   },
   {
-    title: '案例中心',
+    title: '解决方案',
     links: [
-      { label: '企业管理系统定制', href: '/cases/management-system/' },
-      { label: '云服务器部署上线', href: '/cases/cloud-deployment/' },
-      { label: '数据库备份迁移', href: '/cases/database-ops/' },
-      { label: '网络工程与集成', href: '/cases/network-integration/' },
-      { label: '应用上线排障', href: '/cases/app-launch/' },
-      { label: '自动化脚本开发', href: '/cases/automation-scripts/' },
+      { label: '智慧医疗', href: '/solutions/#yiliao' },
+      { label: '新零售', href: '/solutions/#xinlingshou' },
+      { label: '新能源 & 储能', href: '/solutions/#xinnengyuan' },
+      { label: '环境监测', href: '/solutions/#huanjing' },
+      { label: '工业仪表', href: '/solutions/#gongyeyibiao' },
     ],
   },
   {
     title: '技术资源',
     links: [
-      { label: '运维知识库', href: site.knowledgeUrl },
-      { label: '典型服务场景', href: '/cases/' },
+      { label: '测试报告', href: '/resources/#reports' },
+      { label: '数据手册', href: '/resources/#datasheets' },
+      { label: '技术分享', href: '/resources/#share' },
+      { label: '新闻中心', href: '/news/' },
     ],
   },
   {
@@ -96,27 +101,25 @@ export const FOOTER_COLUMNS = [
   },
 ] as const;
 
-// 首页「我们的服务理念」
-export const BELIEFS = [
-  { no: '01', title: '务实落地', desc: '技术以解决业务问题为先，不做花架子。' },
-  { no: '02', title: '透明协作', desc: '过程同步进度，交付后可追溯、可维护。' },
-  { no: '03', title: '稳定可靠', desc: '重视质量与长期运维，让系统持续稳定运行。' },
-] as const;
-
-// 首页数据条
-export const STATS = [
-  { value: '多年', label: '技术深耕', desc: '专注企业数字化技术服务' },
-  { value: '4 大', label: '核心服务', desc: '软件 · 技术 · 集成 · 运维' },
-  { value: '端到端', label: '交付流程', desc: '从需求到上线全程陪伴' },
-  { value: '7×24', label: '响应支持', desc: '远程交付，问题及时响应' },
-] as const;
-
-// 首页典型场景
-export const SCENARIOS = [
-  { title: '企业管理系统', desc: '定制开发贴合业务的软件系统', icon: 'grid' },
-  { title: '云环境部署', desc: '云服务器初始化与环境搭建', icon: 'cloud' },
-  { title: '数据库运维', desc: 'MySQL / Redis 备份、迁移与维护', icon: 'database' },
-  { title: '网络工程集成', desc: '计算机网络工程与系统集成', icon: 'network' },
-  { title: '应用上线排障', desc: '反向代理、监控、日志与备份', icon: 'terminal' },
-  { title: '自动化脚本', desc: 'Shell / Python 小工具与任务', icon: 'code' },
+export const STRENGTHS = [
+  {
+    no: '01',
+    title: '芯片原厂生态协同',
+    desc: '作为 TI、瑞萨、全志原厂生态合作伙伴，并深度协同瑞芯微，快速跟进并同步最新主控架构。',
+  },
+  {
+    no: '02',
+    title: '全工业级严苛验证',
+    desc: '全系板卡经过 -40℃~85℃ 宽温环境与万次反复上下电极限稳定性实测，确保工业现场零故障。',
+  },
+  {
+    no: '03',
+    title: '深度软硬件定制',
+    desc: '提供原理图评审、PCB 叠层设计到 Linux/Android 内核裁剪、驱动定制的一站式 ODM/OEM 服务。',
+  },
+  {
+    no: '04',
+    title: '长周期供货承诺',
+    desc: '建立成熟严苛的元器件选型与生命周期管理体系，承诺 10~15 年稳定量产供货支持。',
+  },
 ] as const;
