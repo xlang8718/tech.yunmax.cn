@@ -1,0 +1,378 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { PRODUCTS, CATEGORY_META, BRAND_META, type ProductCategory, type BrandKey } from '../../data/products';
+
+const CATEGORIES: ProductCategory[] = ['hexinban', 'danban', 'wangguan', 'peijian'];
+const BRANDS: BrandKey[] = ['allwinner', 'rockchip', 'renesas', 'ti', 'nxp', 'other'];
+
+const grouped = CATEGORIES.map((cat) => ({
+  cat,
+  meta: CATEGORY_META[cat],
+  items: PRODUCTS.filter((p) => p.category === cat).sort((a, b) => a.order - b.order),
+}));
+---
+
+<BaseLayout
+  title="产品中心 - 工业级ARM核心板、工控板与工业网关"
+  description="维芯科产品中心：全志、瑞芯微、瑞萨、TI、NXP 平台工业级 ARM 核心板 (SOM)、单板/开发板 (SBC)、工业网关与工控机、液晶屏配件，支持样品申请与深度定制。"
+>
+  <section class="page-hero">
+    <div class="container page-hero__inner">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="/">首页</a>
+        <span class="breadcrumb__sep">/</span>
+        <span class="breadcrumb__current">产品中心</span>
+      </nav>
+      <h1>工业级 ARM 核心板、工控板与工业网关</h1>
+      <p>全系列嵌入式硬件平台，覆盖低功耗物联网、智能工业控制到高算力边缘 AI 计算，支持样品申请与 ODM/OEM 深度定制。</p>
+      <div class="page-hero__stats">
+        <div><strong>{PRODUCTS.length}+</strong><span>在售标准型号</span></div>
+        <div><strong>5</strong><span>主流芯片原厂平台</span></div>
+        <div><strong>-40~85℃</strong><span>工业级宽温验证</span></div>
+        <div><strong>10~15年</strong><span>长周期供货承诺</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 筛选工具条 -->
+  <div class="filter-bar" data-filter-bar>
+    <div class="container filter-bar__inner">
+      <div class="filter-group" role="group" aria-label="按产品分类筛选">
+        <button class="chip is-active" type="button" data-cat="all">全部产品</button>
+        {CATEGORIES.map((c) => (
+          <button class="chip" type="button" data-cat={c}>{CATEGORY_META[c].label}</button>
+        ))}
+      </div>
+      <div class="filter-group filter-group--brand" role="group" aria-label="按芯片品牌筛选">
+        <button class="chip chip--ghost is-active" type="button" data-brand="all">全部品牌</button>
+        {BRANDS.map((b) => (
+          <button class="chip chip--ghost" type="button" data-brand={b}>{BRAND_META[b].label}</button>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <section class="section section--gray products-page">
+    <div class="container">
+      {grouped.map(({ cat, meta, items }) => (
+        <section class="cat-section" id={cat} data-section={cat}>
+          <header class="cat-section__head">
+            <div class="cat-section__title">
+              <span class="cat-section__en">{meta.en}</span>
+              <h2>{meta.label}</h2>
+              <p>{meta.desc}</p>
+            </div>
+            <span class="cat-section__count"><b data-section-count>{items.length}</b> 款产品</span>
+          </header>
+
+          <div class="products-grid" data-grid>
+            {items.map((p) => (
+              <div class="products-grid__item" data-item data-brand={p.brand}>
+                <ProductCard product={p} />
+              </div>
+            ))}
+          </div>
+        </section>
+      ))}
+
+      <p class="empty-tip" data-empty hidden>
+        没有找到匹配的产品型号，您可以 <a href="/contact/">联系我们</a> 获取定制化选型建议。
+      </p>
+
+      <!-- 定制提示 -->
+      <div class="custom-strip">
+        <div>
+          <h3>没有找到合适的标准型号？</h3>
+          <p>我们提供原理图评审、PCB 叠层设计、Linux/Android 内核裁剪与驱动定制的一站式 ODM / OEM 服务，从需求到量产全程支持。</p>
+        </div>
+        <div class="custom-strip__actions">
+          <a class="btn btn--primary" href="/contact/">咨询定制方案</a>
+          <a class="btn btn--outline" href="/resources/">下载技术资料</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title="需要样品评估或批量报价？" desc="提交您的项目需求，我们将在 1 个工作日内响应，提供选型建议与样品支持" />
+</BaseLayout>
+
+<style>
+  .page-hero__stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 44px;
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(148, 163, 184, 0.2);
+  }
+  .page-hero__stats div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .page-hero__stats strong {
+    font-size: 22px;
+    font-weight: 800;
+    color: #38bdf8;
+    line-height: 1.2;
+  }
+  .page-hero__stats span {
+    font-size: 12.5px;
+    color: #94a3b8;
+  }
+
+  /* 筛选条 */
+  .filter-bar {
+    position: sticky;
+    top: var(--header-h);
+    z-index: 900;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 4px 14px rgba(7, 21, 43, 0.05);
+  }
+  .filter-bar__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+  .filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .chip {
+    height: 34px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: #fff;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text);
+    transition: all 0.2s ease;
+  }
+  .chip:hover {
+    border-color: var(--blue-primary);
+    color: var(--blue-primary);
+  }
+  .chip.is-active {
+    background: var(--blue-primary);
+    border-color: var(--blue-primary);
+    color: #fff;
+  }
+  .chip--ghost {
+    height: 30px;
+    padding: 0 11px;
+    font-size: 12.5px;
+    font-weight: 500;
+    background: var(--bg-gray);
+    border-color: transparent;
+    color: var(--muted);
+  }
+  .chip--ghost.is-active {
+    background: #e0edff;
+    border-color: rgba(0, 64, 152, 0.28);
+    color: var(--blue-primary);
+  }
+
+  /* 分类区块 */
+  .products-page {
+    padding-top: 46px;
+  }
+  .cat-section {
+    scroll-margin-top: calc(var(--header-h) + 80px);
+    padding-bottom: 46px;
+    margin-bottom: 46px;
+    border-bottom: 1px solid var(--border);
+  }
+  .cat-section:last-of-type {
+    border-bottom: 0;
+  }
+  .cat-section[hidden] {
+    display: none;
+  }
+  .cat-section__head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 24px;
+  }
+  .cat-section__en {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: var(--blue-accent);
+  }
+  .cat-section__title h2 {
+    font-size: clamp(22px, 2.3vw, 28px);
+    margin: 4px 0 6px;
+  }
+  .cat-section__title p {
+    color: var(--muted);
+    font-size: 14px;
+    max-width: 720px;
+  }
+  .cat-section__count {
+    flex: none;
+    font-size: 13px;
+    color: var(--muted);
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .cat-section__count b {
+    color: var(--blue-primary);
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+  .products-grid__item {
+    display: flex;
+    min-width: 0;
+  }
+  .products-grid__item[hidden] {
+    display: none;
+  }
+  .products-grid__item > :global(*) {
+    width: 100%;
+  }
+  .empty-tip {
+    text-align: center;
+    color: var(--muted);
+    padding: 20px 0 44px;
+  }
+  .empty-tip[hidden] {
+    display: none;
+  }
+  .empty-tip a {
+    color: var(--blue-primary);
+    font-weight: 600;
+    text-decoration: underline;
+  }
+
+  .custom-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    flex-wrap: wrap;
+    padding: 30px 32px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--blue-primary);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+  }
+  .custom-strip h3 {
+    font-size: 19px;
+    margin-bottom: 6px;
+  }
+  .custom-strip p {
+    color: var(--muted);
+    font-size: 14px;
+    max-width: 640px;
+  }
+  .custom-strip__actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 1080px) {
+    .products-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 720px) {
+    .filter-bar {
+      position: static;
+    }
+    .cat-section__head {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .products-grid {
+      grid-template-columns: 1fr;
+    }
+    .custom-strip {
+      padding: 24px 20px;
+    }
+    .page-hero__stats {
+      gap: 14px 28px;
+    }
+  }
+</style>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-filter-bar]');
+  const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-section]'));
+  const emptyTip = document.querySelector<HTMLElement>('[data-empty]');
+
+  if (bar) {
+    const catButtons = Array.from(bar.querySelectorAll<HTMLButtonElement>('[data-cat]'));
+    const brandButtons = Array.from(bar.querySelectorAll<HTMLButtonElement>('[data-brand]'));
+    let activeCat = 'all';
+    let activeBrand = 'all';
+
+    const apply = () => {
+      let total = 0;
+      sections.forEach((section) => {
+        const items = Array.from(section.querySelectorAll<HTMLElement>('[data-item]'));
+        let visible = 0;
+        items.forEach((item) => {
+          const okBrand = activeBrand === 'all' || item.dataset.brand === activeBrand;
+          item.hidden = !okBrand;
+          if (okBrand) visible += 1;
+        });
+        const okCat = activeCat === 'all' || section.dataset.section === activeCat;
+        section.hidden = !okCat || visible === 0;
+        const countEl = section.querySelector<HTMLElement>('[data-section-count]');
+        if (countEl) countEl.textContent = String(visible);
+        if (okCat) total += visible;
+      });
+      if (emptyTip) emptyTip.hidden = total > 0;
+      catButtons.forEach((b) => b.classList.toggle('is-active', b.dataset.cat === activeCat));
+      brandButtons.forEach((b) => b.classList.toggle('is-active', b.dataset.brand === activeBrand));
+    };
+
+    catButtons.forEach((b) =>
+      b.addEventListener('click', () => {
+        activeCat = b.dataset.cat ?? 'all';
+        apply();
+      }),
+    );
+    brandButtons.forEach((b) =>
+      b.addEventListener('click', () => {
+        activeBrand = b.dataset.brand ?? 'all';
+        apply();
+      }),
+    );
+
+    // 支持 /products/#hexinban 这类锚点直达对应分类
+    const syncFromHash = () => {
+      const hash = window.location.hash.replace('#', '');
+      const matched = catButtons.find((b) => b.dataset.cat === hash);
+      if (matched) {
+        activeCat = hash;
+        activeBrand = 'all';
+        apply();
+      }
+    };
+    syncFromHash();
+    window.addEventListener('hashchange', syncFromHash);
+  }
+</script>

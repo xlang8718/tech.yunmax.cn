@@ -1,0 +1,17 @@
+{
+  "name": "tech-yunmax-cn",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "维芯科 Weathink — 工业级 ARM 核心板、工控板与嵌入式解决方案官网（Astro 静态站）",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^5.6.1"
+  }
+}
