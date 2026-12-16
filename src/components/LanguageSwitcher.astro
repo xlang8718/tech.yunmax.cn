@@ -1,0 +1,158 @@
+---
+// 首页语言切换：中文 / English
+// 按钮置于顶部导航栏；采用「中文原文作 key 的字典」在客户端替换当前页文本节点，
+// 仅首页渲染，内页不受影响。
+---
+
+<div class="lang-switch" role="group" aria-label="Language">
+  <button class="lang-switch__btn is-active" type="button" data-lang="zh" aria-pressed="true">中文</button>
+  <span class="lang-switch__sep" aria-hidden="true">/</span>
+  <button class="lang-switch__btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+</div>
+
+<style>
+  .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: #fff;
+    width: fit-content;
+  }
+  .lang-switch__btn {
+    min-width: 46px;
+    height: 28px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .lang-switch__btn:hover {
+    color: var(--blue-primary);
+  }
+  .lang-switch__btn.is-active {
+    background: var(--blue-primary);
+    color: #fff;
+  }
+  .lang-switch__sep {
+    color: var(--border);
+    font-size: 12px;
+  }
+  @media (max-width: 1120px) {
+    .lang-switch__btn {
+      min-width: 40px;
+      height: 26px;
+      padding: 0 8px;
+      font-size: 11.5px;
+    }
+  }
+</style>
+
+<script>
+  import { EN } from '../data/i18n';
+
+  // 仅当页面存在切换按钮（即首页）时才执行，内页即使加载脚本也不翻译。
+  if (document.querySelector('.lang-switch')) {
+    const STORAGE_KEY = 'zhixin-lang';
+    const sortedKeys = Object.keys(EN).sort((a, b) => b.length - a.length);
+    const textOriginals = new Map<Text, string>();
+    const attrOriginals = new Map<Element, Record<string, string>>();
+
+    const titleEl = document.querySelector('title');
+    const descEl = document.querySelector('meta[name="description"]');
+    const titleOriginal = titleEl?.textContent ?? '';
+    const descOriginal = descEl?.getAttribute('content') ?? '';
+    const ATTRS = ['aria-label', 'alt', 'title', 'placeholder'] as const;
+
+    function translate(text: string): string {
+      const trimmed = text.trim();
+      if (!trimmed) return text;
+      if (EN[trimmed]) return text.replace(trimmed, EN[trimmed]);
+      let out = text;
+      for (const key of sortedKeys) {
+        if (out.includes(key)) out = out.split(key).join(EN[key]);
+      }
+      return out;
+    }
+
+    function collect(root: ParentNode): void {
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+          const parent = (node as Text).parentElement;
+          if (!parent) return NodeFilter.FILTER_REJECT;
+          const tag = parent.tagName;
+          if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT') return NodeFilter.FILTER_REJECT;
+          const value = node.nodeValue ?? '';
+          if (!value.trim()) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        },
+      });
+      while (walker.nextNode()) {
+        const node = walker.currentNode as Text;
+        textOriginals.set(node, node.nodeValue ?? '');
+      }
+      root.querySelectorAll<Element>('[aria-label], [alt], [title], [placeholder]').forEach((el) => {
+        const record: Record<string, string> = {};
+        ATTRS.forEach((attr) => {
+          const value = el.getAttribute(attr);
+          if (value && value.trim()) record[attr] = value;
+        });
+        if (Object.keys(record).length) attrOriginals.set(el, record);
+      });
+    }
+
+    collect(document.body);
+
+    function apply(lang: 'zh' | 'en'): void {
+      document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+      textOriginals.forEach((original, node) => {
+        node.nodeValue = lang === 'en' ? translate(original) : original;
+      });
+      attrOriginals.forEach((record, el) => {
+        ATTRS.forEach((attr) => {
+          const original = record[attr];
+          if (original === undefined) return;
+          el.setAttribute(attr, lang === 'en' ? translate(original) : original);
+        });
+      });
+      if (titleEl) titleEl.textContent = lang === 'en' ? translate(titleOriginal) : titleOriginal;
+      if (descEl) descEl.setAttribute('content', lang === 'en' ? translate(descOriginal) : descOriginal);
+      document.querySelectorAll<HTMLButtonElement>('.lang-switch__btn').forEach((button) => {
+        const active = button.dataset.lang === lang;
+        button.classList.toggle('is-active', active);
+        button.setAttribute('aria-pressed', String(active));
+      });
+    }
+
+    function setLang(lang: 'zh' | 'en'): void {
+      try {
+        localStorage.setItem(STORAGE_KEY, lang);
+      } catch {
+        /* 隐私模式下忽略 */
+      }
+      apply(lang);
+    }
+
+    let saved: 'zh' | 'en' = 'zh';
+    try {
+      saved = localStorage.getItem(STORAGE_KEY) === 'en' ? 'en' : 'zh';
+    } catch {
+      /* ignore */
+    }
+    if (saved === 'en') apply('en');
+
+    document.querySelectorAll<HTMLButtonElement>('.lang-switch__btn').forEach((button) => {
+      button.addEventListener('click', () => {
+        setLang(button.dataset.lang === 'en' ? 'en' : 'zh');
+      });
+    });
+  }
+</script>
